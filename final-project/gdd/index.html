@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Это как если бы вы учились в магистратуре · One Page Design</title>
+<style>
+  /* Одностраничный геймдизайн-документ, лист A3 (альбомный). Версия 2: под то, что получилось в игре.
+     Шрифты локальные, из папки игры: лист открывается и печатается без интернета. */
+  @font-face { font-family: "Press Start 2P"; src: url(../game/assets/fonts/press-start-2p-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: block; }
+  @font-face { font-family: "Press Start 2P"; src: url(../game/assets/fonts/press-start-2p-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; font-display: block; }
+  @font-face { font-family: "Golos Text"; font-weight: 400 900; src: url(../game/assets/fonts/golos-text-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: block; }
+  @font-face { font-family: "Golos Text"; font-weight: 400 900; src: url(../game/assets/fonts/golos-text-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; font-display: block; }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url(../game/assets/fonts/jetbrains-mono-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: block; }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url(../game/assets/fonts/jetbrains-mono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; font-display: block; }
+
+  @page { size: 420mm 297mm; margin: 0; }
+
+  :root{
+    --paper: #f6f0e1;
+    --ink: #1f1a33;
+    --ink-soft: #4a4560;
+    --blue: #2f5bd3;
+    --coral: #e8604c;
+    --coral-ink: #b8402f;
+    --mustard: #f2b13c;
+    --mint: #3fb68b;
+    --mint-ink: #23805f;
+    --lilac: #8b6fd6;
+    --lilac-ink: #6a4fb8;
+    --card: #fffdf7;
+    --line: rgba(31, 26, 51, .2);
+  }
+
+  *{ box-sizing: border-box; }
+  html, body{ margin: 0; background: #d9d3c4; }
+  body{
+    font-family: "Golos Text", sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sheet{
+    width: 420mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 9mm 13mm 8mm 13mm;
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 100mm minmax(0, 1fr) 94mm;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 4.5mm 7mm;
+    overflow: hidden;
+    position: relative;
+  }
+  @media screen{
+    body{ padding: 10mm 0; }
+    .sheet{ box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  }
+  @media print{ html, body{ background: var(--paper); } }
+
+  /* ---------- шапка ---------- */
+  header{
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 3px solid var(--ink);
+  }
+  .title-block{ display: flex; align-items: center; gap: 5mm; }
+  h1{
+    margin: 0;
+    font-family: "Press Start 2P", monospace;
+    font-size: 21px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  h1 .accent{ color: var(--blue); }
+  .pitch{ margin: 2mm 0 0 0; font-size: 13px; line-height: 1.42; color: var(--ink-soft); max-width: 262mm; }
+  .meta{ display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 1.6mm; max-width: 128mm; }
+  .chip{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    padding: 0.9mm 2mm;
+    border: 2px solid var(--ink);
+    background: var(--card);
+    white-space: nowrap;
+  }
+  .chip.author{ background: var(--ink); color: var(--paper); }
+  .chip.v{ background: var(--mustard); }
+
+  /* ---------- блоки ---------- */
+  .col{ display: flex; flex-direction: column; gap: 4.2mm; min-height: 0; overflow: hidden; }
+  .block h2{
+    margin: 0 0 2mm 0;
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 2.5mm;
+  }
+  .block h2::before{
+    content: ""; width: 3mm; height: 3mm; flex: none;
+    background: var(--tag, var(--blue));
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .block h2 small{ font-size: 8px; color: var(--ink-soft); text-transform: none; font-family: "JetBrains Mono", monospace; letter-spacing: 0; }
+  .block p{ margin: 0 0 1.6mm 0; font-size: 11.5px; line-height: 1.45; }
+  .block p:last-child{ margin-bottom: 0; }
+
+  .panel{
+    background: var(--card);
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 3mm 3.6mm;
+  }
+  .quote{ border-left: 4px solid var(--mustard); padding-left: 3mm; font-style: italic; color: var(--ink-soft); }
+
+  .map svg, .loop svg{ width: 100%; height: auto; display: block; }
+
+  /* механики */
+  ul.mech{ margin: 0; padding: 0; list-style: none; }
+  ul.mech li{
+    font-size: 11px; line-height: 1.4;
+    padding: 0.9mm 0 0.9mm 4.5mm;
+    position: relative;
+    border-bottom: 1px dashed var(--line);
+  }
+  ul.mech li:last-child{ border-bottom: 0; }
+  ul.mech li::before{ content: ""; position: absolute; left: 0; top: 2.2mm; width: 1.8mm; height: 1.8mm; background: var(--ink); }
+  ul.mech b{ font-weight: 650; }
+
+  /* характеристики */
+  .stats{ display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+  .stat{ border: 2px solid var(--ink); background: var(--card); padding: 1.4mm 2mm; font-size: 10px; line-height: 1.32; }
+  .stat .name{ display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 11px; }
+  .stat .gurps{ font-family: "JetBrains Mono", monospace; font-size: 9px; color: var(--ink-soft); font-weight: 400; }
+  .stat .bar{ height: 1.6mm; margin: 0.9mm 0 1mm; background: repeating-linear-gradient(90deg, var(--c) 0 2.4mm, transparent 2.4mm 2.8mm); }
+  .rule{ margin-top: 2mm; font-size: 10.5px; line-height: 1.42; padding: 1.6mm 2.4mm; background: var(--ink); color: var(--paper); }
+  .rule b{ color: var(--mustard); }
+
+  /* семестр по месяцам */
+  .months{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2mm; }
+  .month{ border: 2px solid var(--ink); background: var(--card); font-size: 10px; line-height: 1.3; display: flex; flex-direction: column; box-shadow: 2px 2px 0 var(--ink); }
+  .month .mh{ background: var(--c); padding: 1mm 1.8mm; font-weight: 700; font-size: 11px; border-bottom: 2px solid var(--ink); }
+  .month .mh{ white-space: nowrap; }
+  .month .mh span{ font-weight: 400; font-size: 9px; margin-left: 0.8mm; }
+  .month ul{ margin: 0; padding: 1.2mm 1.6mm 1.2mm 4.2mm; }
+  .month li{ margin-bottom: 0.5mm; }
+  .month .tags{ margin-top: auto; border-top: 1px dashed var(--line); padding: 1.1mm 1.6mm 1.3mm; display: flex; flex-direction: column; gap: 0.9mm; }
+  .tag{ font-size: 9.5px; line-height: 1.28; }
+  .tag::before{ font-family: "JetBrains Mono", monospace; font-size: 8.5px; font-weight: 600; margin-right: 1mm; }
+  .tag.bad::before{ content: "беда"; color: var(--coral-ink); }
+  .tag.fun::before{ content: "праздник"; color: var(--mint-ink); }
+  .tag.new::before{ content: "житель"; color: var(--lilac-ink); }
+  .tag.end::before{ content: "итог"; color: var(--blue); }
+
+  /* кубик */
+  .dice{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8mm; }
+  .die{ display: flex; align-items: flex-start; gap: 1.8mm; border: 2px solid var(--ink); background: var(--card); padding: 1.2mm 1.6mm; font-size: 9.8px; line-height: 1.28; }
+  .die .n{ flex: none; width: 6mm; height: 6mm; display: grid; place-items: center; font-family: "Press Start 2P", monospace; font-size: 8.5px; border: 2px solid var(--ink); background: var(--c); margin-top: 0.3mm; }
+  .die .m{ font-family: "JetBrains Mono", monospace; font-size: 8.5px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; margin-right: 0.6mm; }
+  .dice-note{ margin-top: 1.4mm; font-size: 9.5px; line-height: 1.35; color: var(--ink-soft); }
+
+  /* жители и дом */
+  .residents{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6mm; }
+  .res{ display: flex; align-items: center; gap: 1.6mm; font-size: 9.6px; line-height: 1.25; }
+  .res svg{ flex: none; width: 7.2mm; height: 7.2mm; border: 1.5px solid var(--ink); background: var(--bg); }
+  .res b{ font-weight: 650; }
+  .res .when{ display: block; font-family: "JetBrains Mono", monospace; font-size: 8.5px; color: var(--lilac-ink); }
+  .home{ margin-top: 1.8mm; border: 2px solid var(--ink); background: var(--card); padding: 1.6mm 2mm 1.2mm; }
+  .home .cap{ font-size: 10px; line-height: 1.3; margin-bottom: 0.6mm; }
+  .home svg{ width: 100%; height: auto; display: block; }
+
+  /* референсы */
+  .refs{ display: flex; flex-direction: column; gap: 1.2mm; }
+  .ref{ font-size: 10px; line-height: 1.34; padding-bottom: 1.2mm; border-bottom: 1px dashed var(--line); }
+  .ref:last-child{ border-bottom: 0; padding-bottom: 0; }
+  .ref b{ font-weight: 700; font-size: 10.5px; }
+  .ref .by{ font-family: "JetBrains Mono", monospace; font-size: 8.5px; color: var(--ink-soft); }
+  .ref .take{ display: block; }
+  .ref .take::before{ content: "берем → "; font-family: "JetBrains Mono", monospace; font-size: 8.5px; color: var(--coral); }
+
+  /* персонажи */
+  .people{ grid-column: 1 / -1; }
+  .cards{ display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2.4mm; }
+  .person{
+    background: var(--card);
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    padding: 1.6mm 2mm;
+    display: flex; flex-direction: column; gap: 1mm;
+  }
+  .person .top{ display: flex; align-items: center; gap: 2mm; }
+  .person .pix{ flex: none; width: 10mm; height: 10mm; background: var(--bg, #eae3d2); border: 2px solid var(--ink); }
+  .person .who{ font-weight: 700; font-size: 10.8px; line-height: 1.2; }
+  .person .what{ font-size: 9.6px; line-height: 1.32; color: var(--ink-soft); }
+  .person .live{ font-family: "JetBrains Mono", monospace; font-size: 8.5px; line-height: 1.28; color: var(--lilac-ink); }
+  .person .aff{ font-family: "JetBrains Mono", monospace; font-size: 8.5px; line-height: 1.28; margin-top: auto; padding-top: 1mm; border-top: 1px dashed var(--line); }
+  .people-head{ display: flex; align-items: center; gap: 4mm; margin-bottom: 2mm; }
+  .people-head h2{ margin: 0; white-space: nowrap; }
+  .objects{ display: flex; flex-wrap: nowrap; gap: 1.4mm; align-items: center; margin-left: auto; }
+  .objects .lbl{ font-family: "JetBrains Mono", monospace; font-size: 9px; color: var(--ink-soft); margin-right: 0.6mm; }
+  .obj{ font-size: 9.4px; padding: 0.5mm 1.6mm; white-space: nowrap; border: 1.5px solid var(--ink); background: #fff; }
+  .obj b{ font-weight: 650; }
+
+  footer.note{
+    position: absolute; right: 13mm; bottom: 3mm;
+    font-family: "JetBrains Mono", monospace; font-size: 8px; color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ===== Шапка ===== -->
+  <header>
+    <div class="title-block">
+      <svg id="hero-cat" width="64" height="64" style="flex:none"></svg>
+      <div>
+        <h1>Это как если бы вы <span class="accent">учились в магистратуре</span></h1>
+        <p class="pitch">Игра-онбординг для первокурсников DH: первый семестр в пяти днях, от сентября до январской сессии. Шесть сервисов в ноутбуке героя, три расписания, слухи из флудилки и личная база знаний, которую игрок собирает сам и уносит с собой.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="chip">приключение + визуальная новелла</span>
+      <span class="chip">вид сверху · пиксель-арт</span>
+      <span class="chip">браузер · без сервера</span>
+      <span class="chip">15–30 минут</span>
+      <span class="chip author">Михаил Деев · ЦИиМ · ИТМО · 2026</span>
+    </div>
+  </header>
+
+  <!-- ===== Колонка 1 ===== -->
+  <div class="col">
+    <section class="block" style="--tag: var(--blue)">
+      <h2>Концепция</h2>
+      <div class="panel">
+        <p>Первый семестр магистратуры «Цифровые методы в гуманитарных исследованиях» в пяти днях, от сентября до январской сессии. Игрок ищет настоящее расписание, спорит с выборностью, пишет в хелпдеск и проверяет слухи. Проверенный факт становится <b>карточкой базы знаний</b>, карточками решают ситуации и сессию. В конце база уходит с игроком <b>шпаргалкой</b>.</p>
+        <p class="quote">Учеба уже похожа на игру: баллы, дедлайны, шкала оценок. Правда разбросана по таблицам, чатам и силлабусам, и первокурсник занимается источниковедением собственной учебы. Игра делает эти правила видимыми: немного критики, немного абсурда, немного праздников.</p>
+      </div>
+    </section>
+
+    <section class="block map" style="--tag: var(--mint)">
+      <h2>История и сеттинг</h2>
+      <p>Логин ИСУ, чат на триста человек и три расписания, которые не совпадают. Менеджер сменился, сайт об этом не знает. Аудитория 4208, голубые лапки до DH-центра, сроки в 23:59 МСК.</p>
+      <svg id="map" viewBox="0 0 400 176"></svg>
+    </section>
+
+    <section class="block" style="--tag: var(--lilac)">
+      <h2>Жители и дом <small>как в Terraria</small></h2>
+      <div class="residents" id="residents"></div>
+      <div class="home">
+        <div class="cap">Каждая карточка ставит книгу на полку в комнате героя, на порогах появляются вещи. Всего 38 карточек.</div>
+        <svg id="home" viewBox="0 0 360 96"></svg>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Колонка 2 ===== -->
+  <div class="col">
+    <section class="block loop" style="--tag: var(--mustard)">
+      <h2>Игровой цикл · день ≈ 6–8 минут · четыре месяца и сессия</h2>
+      <div class="panel" style="padding: 1.6mm 2mm 0.6mm 2mm">
+        <svg id="loop" viewBox="0 0 1112 424"></svg>
+      </div>
+    </section>
+
+    <section class="block" style="--tag: var(--lilac)">
+      <h2>Семестр по месяцам: поручения и неудобства</h2>
+      <div class="months">
+        <div class="month" style="--c: #cfe0ff"><div class="mh">Сентябрь<span>знакомство</span></div>
+          <ul><li>Номер ИСУ</li><li>Какое из трех расписаний настоящее</li><li>Лапки до DH-центра</li><li>Выбор без выбора в my.itmo</li><li>Письмо про ВКР «на будущее»</li></ul>
+          <div class="tags"><div class="tag bad">выбор дисциплин не открывается, сайт ведет к прежнему менеджеру</div><div class="tag new">Всезнайка</div></div></div>
+        <div class="month" style="--c: #ffe2a8"><div class="mh">Октябрь<span>правила</span></div>
+          <ul><li>LMS упала: три заявки в хелпдеск</li><li>Силлабус против объявления</li><li>Классный час и шкала ИТМО</li><li>Слух «экзамена нет»</li></ul>
+          <div class="tags"><div class="tag bad">силлабус отстает, воркшоп перенесли в чате</div><div class="tag fun">dh-хэллоуин от первого курса</div><div class="tag new">Робот Хелпдеск</div></div></div>
+        <div class="month" style="--c: #c9f0de"><div class="mh">Ноябрь<span>бюрократия</span></div>
+          <ul><li>Две правды о выборности</li><li>Пару перенесли в 22:40</li><li>Касса и депонент</li><li>Джем: игра за день</li><li>Розетка на всех</li></ul>
+          <div class="tags"><div class="tag bad">перенос в таблице поздно вечером, my.itmo и таблица выборности спорят</div><div class="tag new">Мастер джема</div></div></div>
+        <div class="month" style="--c: #ffd3cb"><div class="mh">Декабрь<span>люди и система</span></div>
+          <ul><li>Пропуск: предупредить до 14:00</li><li>Слух «в декабре простят»</li><li>Сроки трех систем в одном списке</li><li>Правило для почты</li><li>Голос группы</li></ul>
+          <div class="tags"><div class="tag bad">письма тонут в рассылках, расписание весны появляется поздно</div><div class="tag fun">игродень, Новый год во флудилке</div></div></div>
+        <div class="month" style="--c: #f2b13c"><div class="mh">Январь<span>сессия</span></div>
+          <ul><li>Восемь билетов, по одному на беду семестра</li><li>Ответ карточкой: балл или половина</li><li>Зачетка A–FX, при FX пересдача</li></ul>
+          <div class="tags"><div class="tag bad">в 23:10 аудиторию 4208 заменили на 4208</div><div class="tag end">шпаргалка с настоящими адресами</div></div></div>
+      </div>
+    </section>
+
+    <section class="block" style="--tag: var(--coral)">
+      <h2>Кубик d6 вечером: что принесет ночь</h2>
+      <div class="dice">
+        <div class="die" style="--c: #ffd3cb"><span class="n">2</span><span><span class="m">окт</span>Таблица переехала, старая ссылка ведет на лист «Итог (старое)»</span></div>
+        <div class="die" style="--c: #ffd3cb"><span class="n">1</span><span><span class="m">ноя</span>Ночью письмо «Вы отчислены». Утром проверь «Объявления»</span></div>
+        <div class="die" style="--c: #ffd3cb"><span class="n">2</span><span><span class="m">ноя</span>Пара Шредингера: есть в ИСУ, нет в таблице, переехала в чате</span></div>
+        <div class="die" style="--c: #ffd3cb"><span class="n">2</span><span><span class="m">дек</span>Пока ждали расписание весны, подорожали билеты на каникулы</span></div>
+        <div class="die" style="--c: #c9f0de"><span class="n">4</span><span><span class="m">окт</span>Второй курс оставил у двери бумажную тыкву: Нервы +1</span></div>
+        <div class="die" style="--c: #c9f0de"><span class="n">6</span><span><span class="m">окт</span>Приснился Латур, посмотрел со значением: Знания +1</span></div>
+        <div class="die" style="--c: #c9f0de"><span class="n">6</span><span><span class="m">ноя</span>Первый снег. Красиво было минут сорок: Нервы +1</span></div>
+        <div class="die" style="--c: #c9f0de"><span class="n">6</span><span><span class="m">дек</span>В холле гирлянда, мигает через раз, как Wi-Fi: Нервы +1</span></div>
+      </div>
+      <div class="dice-note">У каждого месяца своя таблица, остальные грани общие: будильник промолчал, за ночь в чате триста сообщений, выспался.</div>
+    </section>
+  </div>
+
+  <!-- ===== Колонка 3 ===== -->
+  <div class="col">
+    <section class="block" style="--tag: var(--blue)">
+      <h2>Механики</h2>
+      <ul class="mech">
+        <li><b>Ходьба и диалоги:</b> комнаты с видом сверху, портреты, выбор реплики, предъявление карточки в разговоре.</li>
+        <li><b>Ноутбук:</b> ИСУ, my.itmo, LMS, почта, чат-форум, таблица расписания. Все внутри игры, аккаунты не нужны.</li>
+        <li><b>Готовые блоки:</b> письма и заявки собираются из вариантов. Печатать нужно только имя героя.</li>
+        <li><b>Проверка фактов:</b> слух становится карточкой после сверки с силлабусом, объявлением или сервисом. Кот слухи в фонд не берет.</li>
+        <li><b>Время:</b> день с 9:00 до 23:59 МСК. Переход 5 минут, разговор 10, письмо 15. В 23:59 герой засыпает там, где стоял.</li>
+        <li><b>Шпаргалка:</b> после сессии база скачивается файлом, HTML или Markdown, с адресами my.itmo, ИСУ, LMS и хелпдеска.</li>
+      </ul>
+    </section>
+
+    <section class="block" style="--tag: var(--coral)">
+      <h2>Характеристики по GURPS</h2>
+      <div class="stats">
+        <div class="stat" style="--c: var(--coral)"><div class="name">Выносливость <span class="gurps">ST 10</span></div><div class="bar"></div>5 и ниже: все дела на треть дольше</div>
+        <div class="stat" style="--c: var(--mustard)"><div class="name">Тайм-менеджмент <span class="gurps">DX 10</span></div><div class="bar"></div>Успеть к паре, не потеряться в переносах</div>
+        <div class="stat" style="--c: var(--blue)"><div class="name">Знания <span class="gurps">IQ 10</span></div><div class="bar"></div>Воркшоп, джем, показ на игродне</div>
+        <div class="stat" style="--c: var(--mint)"><div class="name">Нервы <span class="gurps">HT 10</span></div><div class="bar"></div>Здоровье. Лечат кофе, кот и праздники</div>
+      </div>
+      <div class="rule">Бросок как в GURPS: <b>3d6 ≤ навык</b>. Подходящая карточка <b>+2</b>, непроверенный слух <b>−3</b>. Провал: Нервы −1, на нуле академ.</div>
+    </section>
+
+    <section class="block" style="--tag: var(--lilac)">
+      <h2>Референсы</h2>
+      <div class="refs">
+        <div class="ref"><b>It is as if you were doing work</b> <span class="by">Pippin Barr, 2017</span><span class="take">название и ироническая дистанция к цифровой работе</span></div>
+        <div class="ref"><b>Papers, Please</b> <span class="by">Lucas Pope, 2013</span><span class="take">бюрократия как геймплей, сверка документов</span></div>
+        <div class="ref"><b>Phoenix Wright: Ace Attorney</b> <span class="by">Capcom, 2001</span><span class="take">улика в диалоге, сессия как финальная защита</span></div>
+        <div class="ref"><b>Stardew Valley</b> <span class="by">ConcernedApe, 2016</span><span class="take">день с кроватью в конце, месяцы, праздники</span></div>
+        <div class="ref"><b>Hypnospace Outlaw</b> <span class="by">Tendershoot, 2019</span><span class="take">история через окна пародийной ОС</span></div>
+        <div class="ref"><b>Terraria</b> <span class="by">Re-Logic, 2011</span><span class="take">жители заселяются по условиям, дом обрастает вещами</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Низ: персонажи ===== -->
+  <section class="block people" style="--tag: var(--mint)">
+    <div class="people-head">
+      <h2>Персонажи и объекты-аффордансы</h2>
+      <div class="objects">
+        <span class="lbl">объекты:</span>
+        <span class="obj"><b>Ноутбук</b>: шесть сервисов</span>
+        <span class="obj"><b>Доска объявлений</b>: новости дня</span>
+        <span class="obj"><b>Кофемашина</b>: Нервы +2 в день</span>
+        <span class="obj"><b>Кровать</b>: итоги и кубик</span>
+        <span class="obj"><b>Полки фонда</b>: у кота</span>
+        <span class="obj"><b>Журнал J</b>, <b>база K</b></span>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <footer class="note">диздок v2, декабрь 2026 · весь пиксель-арт нарисован для проекта · шрифты OFL · все персонажи вымышлены</footer>
+</div>
+
+<script>
+// ---------- Пиксельные портреты: карта символов 12×12 → SVG ----------
+const PAL = {
+  s: '#f2c39b', e: '#1f1a33', m: '#b8402f', w: '#ffffff', g: '#1f1a33',
+  k: '#e8913c', p: '#f49ab0', r: '#9aa3b5', R: '#5e6678', a: '#e8604c'
+};
+
+const PERSON = [
+  '............',
+  '...hhhhhh...',
+  '..hhhhhhhh..',
+  '..hssssssh..',
+  '..sesssses..',
+  '..ssssssss..',
+  '..sssmmsss..',
+  '...ssssss...',
+  '..cccccccc..',
+  '.cccccccccc.',
+  '.cccccccccc.',
+  '.cccccccccc.'
+];
+
+// правка базового портрета: пробел оставляет пиксель как был
+function variant(base, edits){
+  const rows = base.map(r => r.split(''));
+  for (const [y, row] of Object.entries(edits)) {
+    row.split('').forEach((ch, x) => { if (ch !== ' ') rows[y][x] = ch; });
+  }
+  return rows.map(r => r.join(''));
+}
+
+// карта символов → прямоугольники SVG; ox, oy, px: сдвиг и размер пикселя
+function draw(svg, map, colors, ox, oy, px){
+  const pal = Object.assign({}, PAL, colors);
+  const NS = 'http://www.w3.org/2000/svg';
+  if (ox === undefined) { svg.setAttribute('viewBox', `0 0 ${map[0].length} ${map.length}`); ox = 0; oy = 0; px = 1; }
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  map.forEach((row, y) => row.split('').forEach((ch, x) => {
+    if (ch === '.' || !pal[ch]) return;
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', ox + x * px); r.setAttribute('y', oy + y * px);
+    r.setAttribute('width', px * 1.02); r.setAttribute('height', px * 1.02);
+    r.setAttribute('fill', pal[ch]); svg.appendChild(r);
+  }));
+}
+
+const CAT = [
+  '............',
+  '.kk......kk.',
+  '.kkk....kkk.',
+  '.kkkkkkkkkk.',
+  '.gwgkkkkgwg.',
+  '.gegkkkkgeg.',
+  '.kkkkppkkkk.',
+  '.kkkkkkkkkk.',
+  '..kkkkkkkk..',
+  '..kkkkkkkk..',
+  '..kkk..kkk..',
+  '............'
+];
+
+const ROBOT = [
+  '.....a......',
+  '.....R......',
+  '..RRRRRRRR..',
+  '..RrrrrrrR..',
+  '..RrerrerR..',
+  '..RrrrrrrR..',
+  '..RrwwwwrR..',
+  '..RRRRRRRR..',
+  '...cccccc...',
+  '..cccccccc..',
+  '.cccccccccc.',
+  '.cc.cccc.cc.'
+];
+
+const LONG = { 3: ' h        h ', 4: ' h        h ', 5: ' h        h ', 6: ' h        h ' };
+
+const P = {
+  hero:     { map: PERSON, col: { h: '#3b2a20', c: '#2f5bd3' }, bg: '#cfe0ff' },
+  cat:      { map: CAT, col: {}, bg: '#ffe2a8' },
+  manager:  { map: variant(PERSON, { 4: '  gegssgeg  ' }), col: { h: '#7a5230', c: '#3fb68b' }, bg: '#c9f0de' },
+  keeper:   { map: variant(PERSON, Object.assign({ 0: '....hhhh....' }, LONG)), col: { h: '#a0522d', c: '#8b6fd6' }, bg: '#e3d9ff' },
+  canon:    { map: variant(PERSON, { 4: '  gegssgeg  ', 6: '  shhmmhhs  ', 7: '   hhhhhh   ' }), col: { h: '#a7a7b3', c: '#4a4560', s: '#e9b48c' }, bg: '#d9d3c4' },
+  jam:      { map: variant(PERSON, Object.assign({ 7: ' hh      hh ' }, LONG)), col: { h: '#d4574a', c: '#f2b13c' }, bg: '#ffd3cb' },
+  knowitall:{ map: variant(PERSON, { 1: '..h.hh.hh...' }), col: { h: '#e0b040', c: '#e8604c', s: '#c98f62' }, bg: '#ffe9d6' },
+  helpdesk: { map: ROBOT, col: { c: '#5e6678' }, bg: '#e1e6ef' }
+};
+
+const people = [
+  { id: 'hero', who: 'Первокурсник(ца)', what: 'Герой игрока, имя вводит сам игрок. Все характеристики 10.', live: 'общежитие · с первого дня', aff: 'ходит · спрашивает · записывает' },
+  { id: 'cat', who: 'Кот Корпус', what: 'Библиограф и хранитель фонда: «слух в фонд не принимается».', live: 'библиотека · с 18 карточек в гостях', aff: 'фонд · погладить: Нервы +1' },
+  { id: 'manager', who: 'Новый менеджер', what: 'Выборность, классный час, справки. Один на весь курс, доброжелателен и перегружен.', live: 'офис · с первого дня', aff: 'бюрократия · ответ письмом, с подтверждением' },
+  { id: 'keeper', who: 'Хранительница силлабусов', what: 'Вежлива и всегда ссылается на последнее объявление.', live: 'офис · в комиссии сессии', aff: 'сроки и правила курсов' },
+  { id: 'canon', who: 'Строгий Канон', what: 'Считает баллы вслух: минус три за каждый день опоздания.', live: '4208 · открывает сессию', aff: 'ценит предупреждение до пары' },
+  { id: 'jam', who: 'Мастер джема', what: 'Все превращает в механику и дедлайн. Документы набирает моноширинным.', live: '4208 · заселяется в ноябре', aff: 'бонус «игра за день»' },
+  { id: 'knowitall', who: 'Всезнайка из флудилки', what: 'Говорит быстро, уверенно и через раз неправ.', live: 'коворкинг · после чата или визита', aff: 'слухи · проверь по источнику' },
+  { id: 'helpdesk', who: 'Робот Хелпдеск', what: 'Шаблоны и номера обращений. Решает с третьей заявки, праздник тоже регистрирует.', live: 'холл · когда падает LMS', aff: 'сломалось · нет доступа · LMS' }
+];
+
+const cards = document.getElementById('cards');
+people.forEach(p => {
+  const pp = P[p.id];
+  const el = document.createElement('div');
+  el.className = 'person';
+  el.innerHTML = `<div class="top"><svg class="pix" style="--bg:${pp.bg}"></svg><div class="who">${p.who}</div></div><div class="what">${p.what}</div><div class="live">${p.live}</div><div class="aff">${p.aff}</div>`;
+  cards.appendChild(el);
+  draw(el.querySelector('svg'), pp.map, pp.col);
+});
+draw(document.getElementById('hero-cat'), CAT, {});
+
+// ---------- Жители: кто и когда заселяется ----------
+(function(){
+  const box = document.getElementById('residents');
+  const list = [
+    { id: 'knowitall', when: 'сентябрь', name: 'Всезнайка', how: 'после чата или флудилки' },
+    { id: 'helpdesk', when: 'октябрь', name: 'Хелпдеск', how: 'упала LMS' },
+    { id: 'jam', when: 'ноябрь', name: 'Мастер джема', how: 'начался джем' }
+  ];
+  list.forEach(r => {
+    const el = document.createElement('div');
+    el.className = 'res';
+    el.innerHTML = `<svg style="--bg:${P[r.id].bg}"></svg><div><span class="when">${r.when}</span><b>${r.name}</b>: ${r.how}</div>`;
+    box.appendChild(el);
+    draw(el.querySelector('svg'), P[r.id].map, P[r.id].col);
+  });
+})();
+
+// ---------- Дом: шкала карточек и вещи на порогах ----------
+(function(){
+  const svg = document.getElementById('home');
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, text) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (text !== undefined) el.textContent = text; svg.appendChild(el); return el; };
+  const C = { y: '#f2b13c', k: '#1f1a33', g: '#3fb68b', G: '#23805f', r: '#e8604c', o: '#e8913c', p: '#e3d9ff', P: '#8b6fd6', b: '#c89a5a', w: '#ffffff', c: '#e8604c', B: '#2f5bd3', l: '#8b6fd6' };
+  const ICON = {
+    books: ['..........', '.r.B.g.yl.', '.rbBbgbyl.', '.rBBggyyll', '.rBBggyyll', '.rBBggyyll', '.rBBggyyll', '.rBBggyyll', 'kkkkkkkkkk', '..........'].map(r => r.replace(/b/g, '.')),
+    lamp:  ['...yyyy...', '..yyyyyy..', '.yyyyyyyy.', '....kk....', '....kk....', '....kk....', '....kk....', '....kk....', '...kkkk...', '..kkkkkk..'],
+    plant: ['....g.....', '..g.gg.g..', '.gg.Gg.gg.', '..gggGgg..', '...gGgg...', '....gg....', '..rrrrrr..', '..rrrrrr..', '...rrrr...', '...rrrr...'],
+    bed:   ['..........', '..........', '...o..o...', '...oooo...', '..oooooo..', '.PooooooP.', 'PPPPPPPPPP', 'PppppppppP', '.PPPPPPPP.', '..........'],
+    tree:  ['....yy....', '....gg....', '...gggg...', '..gGgggg..', '...gggg...', '..ggrgGg..', '.ggggggGg.', '..gggygg..', 'gggGgggrgg', '....bb....'],
+    board: ['kkkkkkkkkk', 'kbbbbbbbbk', 'kbwwbbyybk', 'kbwwbbyybk', 'kbbbbbbbbk', 'kbccbbwwbk', 'kbccbbwwbk', 'kbbbbbbbbk', 'kkkkkkkkkk', '.k......k.']
+  };
+  const slots = [
+    { icon: 'books', lines: ['книга', 'за каждую', 'карточку'] },
+    { icon: 'lamp', lines: ['лампа', '4 карточки'] },
+    { icon: 'plant', lines: ['растение', '10 карточек'] },
+    { icon: 'bed', lines: ['лежанка', '18 карточек,', 'кот в гостях'] },
+    { icon: 'board', lines: ['доска', 'дедлайнов,', '28 карточек'] },
+    { icon: 'tree', lines: ['елка', 'после', 'Нового года'] }
+  ];
+  const step = 360 / slots.length, ty = 50;
+  const x = i => step * i + step / 2;
+  // дорожка: карточки сплошной линией, сюжетная вещь пунктиром
+  add('line', { x1: x(0), y1: ty, x2: x(4), y2: ty, stroke: '#1f1a33', 'stroke-width': 3 });
+  add('line', { x1: x(4), y1: ty, x2: x(5), y2: ty, stroke: '#1f1a33', 'stroke-width': 3, 'stroke-dasharray': '5 4' });
+  slots.forEach((m, i) => {
+    const cx = x(i);
+    add('rect', { x: cx - 4, y: ty - 4, width: 8, height: 8, fill: i === 5 ? '#3fb68b' : '#8b6fd6', stroke: '#1f1a33', 'stroke-width': 1.5 });
+    const g = document.createElementNS(NS, 'g'); svg.appendChild(g);
+    const px = 3.6, size = 10 * px;
+    draw({ appendChild: el => g.appendChild(el), setAttribute(){} }, ICON[m.icon], C, cx - size / 2, ty - 9 - size, px);
+    m.lines.forEach((t, j) => add('text', { x: cx, y: ty + 18 + j * 11, 'text-anchor': 'middle', 'font-size': j ? 9 : 10.5, 'font-weight': j ? 400 : 700, 'font-family': 'Golos Text', fill: j ? '#4a4560' : '#1f1a33' }, t));
+  });
+})();
+
+// ---------- Карта комнат ----------
+(function(){
+  const svg = document.getElementById('map');
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, text) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (text) el.textContent = text; svg.appendChild(el); return el; };
+  const rooms = [
+    { x: 148, y: 62, w: 112, h: 52, name: 'Холл', sub: 'кофе, хелпдеск', fill: '#ffe2a8' },
+    { x: 148, y: 2, w: 112, h: 44, name: 'Аудитория 4208', sub: 'пары, джем, сессия', fill: '#cfe0ff' },
+    { x: 148, y: 130, w: 112, h: 44, name: 'Библиотека', sub: 'кот Корпус, фонд', fill: '#c9f0de' },
+    { x: 280, y: 22, w: 116, h: 44, name: 'Офис программы', sub: 'менеджер, силлабусы', fill: '#e3d9ff' },
+    { x: 280, y: 110, w: 116, h: 44, name: 'Коворкинг', sub: 'флудилка, праздники', fill: '#ffd3cb' },
+    { x: 2, y: 62, w: 108, h: 52, name: 'Общежитие', sub: 'ноутбук, кровать', fill: '#fffdf7' }
+  ];
+  const line = (x1, y1, x2, y2, dash) => add('line', { x1, y1, x2, y2, stroke: '#1f1a33', 'stroke-width': 3, 'stroke-dasharray': dash || '' });
+  line(204, 46, 204, 62); line(204, 114, 204, 130);
+  line(260, 78, 280, 50); line(260, 98, 280, 128);
+  line(110, 88, 148, 88, '5 4');
+  add('text', { x: 129, y: 82, 'text-anchor': 'middle', 'font-size': 9, 'font-family': 'JetBrains Mono', fill: '#4a4560' }, 'улица');
+  rooms.forEach(r => {
+    add('rect', { x: r.x + 3, y: r.y + 3, width: r.w, height: r.h, fill: '#1f1a33' });
+    add('rect', { x: r.x, y: r.y, width: r.w, height: r.h, fill: r.fill, stroke: '#1f1a33', 'stroke-width': 2.5 });
+    add('text', { x: r.x + r.w / 2, y: r.y + r.h / 2 - 2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, 'font-family': 'Golos Text', fill: '#1f1a33' }, r.name);
+    add('text', { x: r.x + r.w / 2, y: r.y + r.h / 2 + 12, 'text-anchor': 'middle', 'font-size': 9.5, 'font-family': 'Golos Text', fill: '#4a4560' }, r.sub);
+  });
+})();
+
+// ---------- Блок-схема игрового цикла ----------
+(function(){
+  const svg = document.getElementById('loop');
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, text, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (text !== undefined) el.textContent = text; (parent || svg).appendChild(el); return el; };
+
+  const defs = add('defs', {});
+  const mk = (id, color) => { const m = add('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, undefined, defs); add('path', { d: 'M0,0 L10,5 L0,10 z', fill: color }, undefined, m); };
+  mk('arr', '#1f1a33'); mk('arrc', '#e8604c'); mk('arrm', '#3fb68b');
+
+  const W = 240, H = 84;
+  const X = [40, 356, 672], Y = [6, 118, 230, 342];
+  const N = {};
+  const node = (id, cx, cy, title, lines, color, opts = {}) => {
+    const x = X[cx], y = Y[cy], w = W, h = opts.h || H;
+    const stroke = opts.dashed || '#1f1a33';
+    N[id] = { x, y, w, h };
+    if (!opts.dashed) add('rect', { x: x + 5, y: y + 5, width: w, height: h, fill: '#1f1a33' });
+    add('rect', { x, y, width: w, height: h, fill: opts.fill || '#fffdf7', stroke, 'stroke-width': 3, 'stroke-dasharray': opts.dashed ? '9 6' : '' });
+    if (color) add('rect', { x, y, width: 12, height: h, fill: color, stroke: '#1f1a33', 'stroke-width': 3 });
+    add('text', { x: x + 24, y: y + 27, 'font-size': 21, 'font-weight': 700, 'font-family': 'Golos Text', fill: opts.titleColor || '#1f1a33' }, title);
+    lines.forEach((l, i) => add('text', { x: x + 24, y: y + 50 + i * 19, 'font-size': 16.5, 'font-family': 'Golos Text', fill: '#4a4560' }, l));
+  };
+
+  node('A', 0, 0, '1 · Утро', ['Кубик ночи, почта,', 'чат и «Объявления»'], '#2f5bd3');
+  node('B', 1, 0, '2 · Поручения', ['Журнал месяца,', 'сроки по МСК'], '#2f5bd3');
+  node('C', 2, 0, '3 · Исследование', ['Комнаты, жители,', 'сервисы в ноутбуке'], '#2f5bd3');
+  node('D', 2, 1, '4 · Проверка', ['Слух или факт? Сверь', 'с источником'], '#f2b13c');
+  node('E', 2, 2, '5 · Карточка', ['Факт в базу знаний,', 'книга на полку'], '#3fb68b');
+  node('F', 1, 2, '6 · Ситуация', ['Предъяви карточку:', 'бросок 3d6 ≤ навык'], '#3fb68b');
+  node('G', 0, 2, '7 · Итог', ['Успех: навык +1', 'Провал: Нервы −1'], '#8b6fd6');
+  node('H', 0, 1, '8 · Вечер', ['Кровать: итоги дня,', 'кубик d6 на завтра'], '#8b6fd6');
+  node('S', 1, 1, 'Сессия · январь', ['8 билетов, ответ', 'карточкой. Выигрыш:', 'от 60 баллов, итог A–E'], '#e8604c', { fill: '#ffe9d6', h: 100 });
+  node('K', 0, 3, 'Академ', ['Нервы на нуле:', 'день заново'], null, { dashed: '#e8604c', h: 76 });
+  node('L', 1, 3, 'Новый житель', ['Условие выполнено:', 'приносит поручения'], null, { dashed: '#8b6fd6', h: 76, fill: '#f3eeff', titleColor: '#6a4fb8' });
+  node('M', 2, 3, 'Праздник', ['Октябрь и декабрь:', 'сцена, Нервы +2'], null, { dashed: '#3fb68b', h: 76, fill: '#eefaf4', titleColor: '#23805f' });
+
+  const arrow = (d, label, lx, ly, kind, dashed) => {
+    const col = kind === 'c' ? '#e8604c' : kind === 'm' ? '#3fb68b' : '#1f1a33';
+    const mark = kind === 'c' ? 'url(#arrc)' : kind === 'm' ? 'url(#arrm)' : 'url(#arr)';
+    add('path', { d, fill: 'none', stroke: col, 'stroke-width': 3, 'stroke-dasharray': dashed ? '9 6' : '', 'marker-end': mark });
+    if (label) add('text', { x: lx, y: ly, 'font-size': 15, 'font-family': 'JetBrains Mono', fill: kind === 'c' ? '#b8402f' : kind === 'm' ? '#23805f' : '#4a4560', 'text-anchor': 'middle' }, label);
+  };
+  const r = id => N[id];
+  const midY = id => r(id).y + r(id).h / 2, midX = id => r(id).x + r(id).w / 2;
+
+  arrow(`M${r('A').x + W} ${midY('A')} H${r('B').x - 4}`);
+  arrow(`M${r('B').x + W} ${midY('B')} H${r('C').x - 4}`);
+  arrow(`M${midX('C')} ${r('C').y + H} V${r('D').y - 4}`);
+  arrow(`M${midX('D')} ${r('D').y + H} V${r('E').y - 4}`, 'факт', midX('D') + 30, r('D').y + H + 22);
+  arrow(`M${r('E').x} ${midY('E')} H${r('F').x + W + 4}`);
+  arrow(`M${r('F').x} ${midY('F')} H${r('G').x + W + 4}`);
+  arrow(`M${midX('G')} ${r('G').y} V${r('H').y + H + 4}`);
+  arrow(`M${midX('H')} ${r('H').y} V${r('A').y + H + 4}`, 'сен–дек', midX('H') - 64, r('H').y - 11);
+  arrow(`M${r('H').x + W} ${midY('H')} H${r('S').x - 4}`);
+  add('text', { x: r('H').x + W + 37, y: midY('H') - 10, 'font-size': 13, 'font-family': 'JetBrains Mono', fill: '#4a4560', 'text-anchor': 'middle' }, 'январь');
+  // слух уходит в корзину
+  arrow(`M${r('D').x + W} ${midY('D')} H${r('D').x + W + 58}`, '', 0, 0, 'c', true);
+  add('text', { x: r('D').x + W + 66, y: midY('D') - 8, 'font-size': 16, 'font-weight': 700, 'font-family': 'Golos Text', fill: '#b8402f' }, 'слух?');
+  add('text', { x: r('D').x + W + 66, y: midY('D') + 13, 'font-size': 14, 'font-family': 'Golos Text', fill: '#4a4560' }, 'в фонд не идет:');
+  add('text', { x: r('D').x + W + 66, y: midY('D') + 31, 'font-size': 14, 'font-family': 'Golos Text', fill: '#4a4560' }, 'кот слухи не берет');
+  // карточка наполняет комнату
+  arrow(`M${r('E').x + W} ${midY('E')} H${r('E').x + W + 58}`, '', 0, 0, 'm', true);
+  add('text', { x: r('E').x + W + 66, y: midY('E') - 8, 'font-size': 16, 'font-weight': 700, 'font-family': 'Golos Text', fill: '#23805f' }, 'дом:');
+  add('text', { x: r('E').x + W + 66, y: midY('E') + 13, 'font-size': 14, 'font-family': 'Golos Text', fill: '#4a4560' }, 'на 4, 10, 18, 28');
+  add('text', { x: r('E').x + W + 66, y: midY('E') + 31, 'font-size': 14, 'font-family': 'Golos Text', fill: '#4a4560' }, 'новая вещь');
+  // провал → академ → день заново
+  arrow(`M${midX('G')} ${r('G').y + H} V${r('K').y - 4}`, 'Нервы = 0', midX('G') + 70, r('G').y + H + 19, 'c', true);
+  arrow(`M${r('K').x} ${midY('K')} H16 V${midY('A')} H${r('A').x - 4}`, '', 0, 0, 'c', true);
+  // подпись к нижнему ряду
+  add('text', { x: r('L').x + 8, y: r('L').y - 8, 'font-size': 14, 'font-family': 'JetBrains Mono', fill: '#4a4560' }, 'по ходу месяца:');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Это как если бы вы учились в магистратуре</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="screen" width="320" height="180"></canvas>
+
+  <!-- HUD: день, время, характеристики -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div id="hud-day" class="hud-day">День 1</div>
+      <div id="hud-time" class="hud-time">09:00 МСК</div>
+    </div>
+    <div id="hud-room" class="hud-room"></div>
+    <div id="hud-stats" class="hud-stats"></div>
+  </div>
+
+  <div id="banner" class="banner"></div>
+
+  <!-- Подсказки внизу экрана -->
+  <div id="hint" class="hint hidden"></div>
+  <div id="keys" class="keys hidden">
+    <span><b>WASD</b> ходить</span><span><b>E</b> действие</span><span><b>J</b> журнал</span><span><b>K</b> база</span><span><b>Esc</b> меню</span>
+  </div>
+
+  <!-- Диалог визуальной новеллы -->
+  <div id="dialogue" class="dialogue hidden" aria-live="polite">
+    <div class="dlg-portrait"><canvas id="dlg-portrait" width="24" height="24"></canvas></div>
+    <div class="dlg-body">
+      <div id="dlg-name" class="dlg-name"></div>
+      <div id="dlg-text" class="dlg-text"></div>
+      <div id="dlg-choices" class="dlg-choices"></div>
+      <div id="dlg-more" class="dlg-more">E <i class="tri"></i></div>
+    </div>
+  </div>
+
+  <!-- Универсальная панель: меню, журнал, база знаний, ноутбук -->
+  <div id="panel" class="panel hidden">
+    <div class="panel-card">
+      <div class="panel-head"><span id="panel-title"></span><button id="panel-close" class="panel-x" type="button" aria-label="Закрыть">×</button></div>
+      <div id="panel-body" class="panel-body"></div>
+    </div>
+  </div>
+
+  <!-- Титульный экран -->
+  <div id="title" class="title">
+    <div class="title-card">
+      <div id="title-faces" class="title-faces" aria-hidden="true"></div>
+      <div class="title-kicker">первый семестр DH · пять дней</div>
+      <h1 class="title-name">Это как если бы вы <em>учились&nbsp;в&nbsp;магистратуре</em></h1>
+      <p class="title-sub">Ходи по кампусу, проверяй слухи, собирай базу знаний. Сессию сдают карточками.</p>
+      <form id="title-form" class="title-form" autocomplete="off">
+        <button id="title-continue" type="button" class="hidden">Продолжить семестр</button>
+        <label for="hero-name">Как зовут героя?</label>
+        <div class="title-row">
+          <input id="hero-name" type="text" maxlength="16" placeholder="Первокурсник" spellcheck="false">
+          <button id="title-start" type="submit">Начать семестр</button>
+        </div>
+      </form>
+      <div class="title-keys">WASD или стрелки: ходить · E или пробел: действие · Esc: меню</div>
+    </div>
+    <div class="title-foot">учебный проект · все персонажи вымышлены · графика и шрифты: assets/LICENSES.md</div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="dice" class="dice hidden"></div>
+  <div id="fade" class="fade"></div>
+</div>
+
+<!-- Порядок важен: движок, данные, системы. Без модулей, работает через file:// -->
+<script src="js/core.js"></script>
+<script src="js/render.js"></script>
+<script src="js/data/sprites.js"></script>
+<script src="js/data/portraits.js"></script>
+<script src="js/world.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/data/rooms.js"></script>
+<script src="js/data/npcs.js"></script>
+<!-- Системы этапа 2: подключаются после данных мира, чтобы заменить заглушки действий -->
+<script src="js/stats.js"></script>
+<script src="js/time.js"></script>
+<script src="js/kb.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/laptop.js"></script>
+<script src="js/events.js"></script>
+<script src="js/unlocks.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/save.js"></script>
+<script src="js/sfx.js"></script>
+<!-- Главы: по одному файлу на день. Формат: js/data/README.md -->
+<script src="js/data/cheatsheet.js"></script>
+<script src="js/data/chapters/01-sep.js"></script>
+<script src="js/data/chapters/02-oct.js"></script>
+<script src="js/data/chapters/03-nov.js"></script>
+<script src="js/data/chapters/04-dec.js"></script>
+<script src="js/data/chapters/05-jan.js"></script>
+<script src="js/debug.js"></script>
+<script>G.boot();</script>
+</body>
+</html>
