@@ -1,0 +1,152 @@
+/* Стиль: космический. Глубокий космос, неон, вид на Землю с Луны в шапке */
+
+:root{
+    --space: #050816;      /* фон страницы */
+    --panel: #0b1230;      /* фон блоков */
+    --neon: #3ef2ff;       /* неоновый голубой */
+    --plasma: #ff4fd8;     /* розовый акцент */
+    --gold: #ffb703;       /* цвет спутника и акцентов */
+    --text: #e6f1ff;
+    --text-dim: #9fb3d9;
+}
+
+html{
+    background-color: var(--space);
+    /* Звездное небо и фиолетово-голубая туманность */
+    background-image:
+        radial-gradient(2px 2px at 30px 40px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 120px 160px, #cfe9ff, transparent),
+        radial-gradient(1px 1px at 200px 80px, #ffffff, transparent),
+        radial-gradient(2px 2px at 280px 230px, #ffd9f6, transparent),
+        radial-gradient(ellipse at 80% 0%, rgba(123, 47, 247, 0.28), transparent 55%),
+        radial-gradient(ellipse at 0% 100%, rgba(62, 242, 255, 0.16), transparent 50%);
+    background-size: 320px 260px, 320px 260px, 320px 260px, 320px 260px, auto, auto;
+    background-attachment: fixed;
+}
+
+body{
+    margin: 0;                         /* убираем стандартный внешний отступ браузера */
+    padding: 40px 16px;                /* внутренний отступ: страница не прилипает к краям окна */
+    color: var(--text);
+    font-family: "Exo 2", sans-serif;
+}
+
+/* Внешний div: «иллюминатор», в котором лежит вся страница */
+
+.page{
+    max-width: 880px;
+    margin: 0 auto;                    /* внешний отступ: блок по центру */
+    padding: 20px;                     /* внутренний отступ */
+    border: 2px solid rgba(62, 242, 255, 0.55);  /* граница */
+    border-radius: 24px;
+    background-color: rgba(11, 18, 48, 0.82);
+    box-shadow: 0 0 40px rgba(62, 242, 255, 0.18), 0 0 120px rgba(123, 47, 247, 0.18);
+}
+
+/* Шапка: фото «Восход Земли» (Apollo 8) с темным градиентом снизу */
+
+header{
+    min-height: 300px;
+    display: flex;
+    align-items: flex-end;             /* заголовок прижат к низу шапки */
+    justify-content: center;
+    margin-bottom: 14px;               /* внешний отступ до меню */
+    padding: 0 24px 22px 24px;         /* внутренний отступ */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background-image:
+        linear-gradient(to bottom, rgba(5, 8, 22, 0) 35%, rgba(5, 8, 22, 0.85) 100%),
+        url("../images/earthrise.jpg");
+    background-size: cover;
+    background-position: center 30%;
+}
+
+h1{
+    margin: 0;
+    padding: 10px 28px;
+    border: 2px solid var(--neon);     /* граница вокруг названия игры */
+    border-radius: 12px;
+    background-color: rgba(5, 8, 22, 0.55);
+    color: var(--neon);
+    font-family: "Orbitron", sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(62, 242, 255, 0.8), 0 0 24px rgba(62, 242, 255, 0.5);
+    box-shadow: 0 0 18px rgba(62, 242, 255, 0.35);
+}
+
+/* Меню: пункты в ряд, каждый как кнопка на панели корабля */
+
+nav{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 12px;
+    border-top: 1px solid rgba(62, 242, 255, 0.3);
+    border-bottom: 1px solid rgba(62, 242, 255, 0.3);
+}
+
+nav a{
+    padding: 8px 20px;
+    border: 1px solid rgba(62, 242, 255, 0.6);
+    border-radius: 999px;
+    color: var(--text);
+    font-family: "Orbitron", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+nav a:hover{
+    background-color: rgba(62, 242, 255, 0.15);
+    color: var(--neon);
+    box-shadow: 0 0 16px rgba(62, 242, 255, 0.6);
+}
+
+/* Основной блок с canvas */
+
+.main{
+    margin-bottom: 14px;
+    padding: 18px;
+    border: 1px dashed rgba(255, 183, 3, 0.45);  /* пунктирная граница */
+    border-radius: 16px;
+    background-color: rgba(5, 8, 22, 0.5);
+}
+
+canvas{
+    display: block;
+    width: 100%;                       /* canvas растягивается по ширине блока */
+    height: auto;                      /* пропорции сохраняются */
+    margin: 0 auto;
+    border: 2px solid var(--plasma);
+    border-radius: 12px;
+    box-shadow: 0 0 24px rgba(255, 79, 216, 0.35);
+}
+
+/* Подвал с ФИО */
+
+footer{
+    padding: 14px 10px 4px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+}
+
+footer p{
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 600px){
+    header{ min-height: 180px; }
+    h1{ font-size: 22px; padding: 8px 14px; }
+}

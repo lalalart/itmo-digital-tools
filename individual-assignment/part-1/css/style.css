@@ -1,0 +1,197 @@
+/* Жанр: научная фантастика. Космическая закусочная на орбите, Галактусу на завтрак подают планеты */
+
+:root{
+    /* Кастомные свойства: задаем цвета один раз, используем в разных местах */
+    --space: #060a18;      /* цвет космоса, основной фон */
+    --panel: #0a1124;      /* цвет панели под canvas */
+    --neon: #3ef2ff;       /* неоновый голубой */
+    --plasma: #ff4fd8;     /* плазменный розовый */
+    --violet: #7b2ff7;     /* фиолетовый для градиентов */
+    --text-dim: #9fb3d9;   /* приглушенный текст */
+}
+
+html{
+    font-size: 16px;
+    background-color: var(--space);
+
+    /* Звездное небо из точек-градиентов разного размера и две туманности (розовая и голубая) */
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 90px 140px, #cfe9ff, transparent),
+        radial-gradient(1px 1px at 160px 60px, #ffffff, transparent),
+        radial-gradient(2px 2px at 230px 210px, #ffd9f6, transparent),
+        radial-gradient(1px 1px at 300px 110px, #ffffff, transparent),
+        radial-gradient(ellipse at 15% 10%, rgba(255, 79, 216, 0.20), transparent 50%),
+        radial-gradient(ellipse at 85% 85%, rgba(62, 242, 255, 0.16), transparent 55%);
+    background-size: 340px 260px, 340px 260px, 340px 260px, 340px 260px, 340px 260px, auto, auto;
+    background-attachment: fixed;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    color: #e6f1ff;
+    font-family: "Exo 2", sans-serif;
+    overflow-x: hidden;
+}
+
+/* Второй слой звезд, который мерцает (анимация twinkle) */
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 50px 80px, #ffffff, transparent),
+        radial-gradient(2px 2px at 170px 20px, #bdf8ff, transparent),
+        radial-gradient(1.5px 1.5px at 120px 170px, #ffffff, transparent);
+    background-size: 230px 230px;
+    animation: twinkle 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle{
+    from { opacity: 0.15; }
+    to   { opacity: 1; }
+}
+
+/* Сатурн на фоне: полупрозрачный, медленно покачивается */
+.decor{
+    position: fixed;
+    top: 7%;
+    right: -90px;
+    width: 380px;
+    opacity: 0.45;
+    pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift{
+    from { transform: translateY(0) rotate(-18deg); }
+    to   { transform: translateY(40px) rotate(-10deg); }
+}
+
+.wrapper{
+    position: relative; /* чтобы содержимое было поверх Сатурна */
+    z-index: 1;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 32px 16px 24px 16px;
+    text-align: center;
+}
+
+.title{
+    color: var(--neon);
+    font-family: "Orbitron", sans-serif; /* Этот шрифт подключен с Google Fonts в шапке index.html */
+    font-weight: 900;
+    font-size: 40px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 10px 0 4px 0;
+    /* Неоновое свечение из нескольких теней */
+    text-shadow:
+        0 0 6px rgba(62, 242, 255, 0.9),
+        0 0 22px rgba(62, 242, 255, 0.6),
+        0 0 42px rgba(255, 79, 216, 0.35);
+    animation: flicker 6s infinite;
+}
+
+/* Неоновая вывеска иногда «моргает» */
+@keyframes flicker{
+    0%, 91%, 100% { opacity: 1; }
+    92% { opacity: 0.55; }
+    93% { opacity: 1; }
+    95% { opacity: 0.7; }
+    96% { opacity: 1; }
+}
+
+.subtitle{
+    color: var(--text-dim);
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+canvas{
+    background-color: var(--panel);
+    display: block;
+    margin: 0 auto; /* Выровняли canvas по центру страницы */
+    max-width: 100%; /* на узком экране canvas сжимается, пропорции сохраняются */
+    height: auto;
+    border: 2px solid var(--neon);
+    border-radius: 18px;
+    box-shadow:
+        0 0 0 6px rgba(62, 242, 255, 0.08),
+        0 0 30px rgba(62, 242, 255, 0.35);
+}
+
+.menu{
+    display: flex; /* Задали следование кнопок друг за другом */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 26px 0 8px 0;
+}
+
+/* Общий стиль обеих кнопок */
+
+.changeButton,
+.clearButton{
+    cursor: pointer;
+    color: #ffffff;
+    font-family: "Orbitron", sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 26px;
+    border: 2px solid;
+    border-radius: 12px;
+    transition: transform 0.15s, box-shadow 0.2s, background-color 0.2s;
+}
+
+/* Розовая кнопка: плазменный градиент */
+
+.changeButton{
+    background: linear-gradient(135deg, var(--plasma), var(--violet));
+    border-color: #ff9bea;
+    box-shadow: 0 0 14px rgba(255, 79, 216, 0.55);
+}
+
+/* Та же кнопка при наведении: приподнимается и светится ярче */
+
+.changeButton:hover{
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 26px rgba(255, 79, 216, 0.9),
+        0 0 60px rgba(123, 47, 247, 0.5);
+}
+
+/* Голубая кнопка: неоновый контур */
+
+.clearButton{
+    background-color: transparent;
+    color: var(--neon);
+    border-color: var(--neon);
+    box-shadow: 0 0 12px rgba(62, 242, 255, 0.35);
+}
+
+.clearButton:hover{
+    background-color: rgba(62, 242, 255, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 0 24px rgba(62, 242, 255, 0.8);
+}
+
+/* При нажатии кнопки «вдавливаются» */
+
+.changeButton:active,
+.clearButton:active{
+    transform: translateY(1px) scale(0.97);
+}
+
+/* На узких экранах уменьшаем заголовок и Сатурн */
+
+@media (max-width: 600px){
+    .title{ font-size: 26px; }
+    .decor{ width: 220px; right: -70px; }
+}

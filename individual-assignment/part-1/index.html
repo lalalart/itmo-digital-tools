@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Для корректного масштабирования при изменении размера экрана -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Подключение стиля из папки css -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Шрифты с Google Fonts: Orbitron для заголовка и кнопок (классический шрифт научной фантастики), Exo 2 для мелкого текста -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <title>Breakfast in Orbit</title>
+</head>
+<body>
+    <!-- Декоративный Сатурн, медленно плывет на фоне страницы -->
+    <img class="decor" src="images/saturn.png" alt="">
+
+    <div class="wrapper">
+        <div class="title">
+            Breakfast in Orbit <!-- Название нашей web-инсталляции -->
+        </div>
+        <div class="subtitle">Breakfast for Galactus</div>
+
+        <canvas></canvas> <!-- Наш canvas -->
+
+        <!-- Контейнер для кнопок -->
+        <div class="menu">
+            <button class="changeButton">Serve a planet!</button>
+            <button class="clearButton">Clear the orbit!</button>
+        </div>
+    </div>
+    <script src="js/script.js"></script> <!-- Подключение скрипта из папки js -->
+</body>
+</html>
