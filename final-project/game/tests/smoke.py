@@ -37,20 +37,32 @@ def main():
         page.screenshot(path=str(OUT / "00-title.png"))
         check(page.evaluate("__game.state().mode") == "title", "игра должна начинаться с титульного экрана")
 
-        # ввод имени и старт через форму, как у игрока
+        # ввод имени, выбор внешности и бэкграунда, старт через форму, как у игрока
+        check(page.locator(".pick-bg").count() == 6 and page.locator(".pick-look canvas").count() == 4, "нет выбора бэкграунда или внешности")
         page.fill("#hero-name", "Тест")
+        page.click(".pick-look[data-look=c]")
+        page.click(".pick-bg[data-bg=hist]")
+        check("Нервы +1" in page.inner_text("#pick-note"), "подсказка бэкграунда не обновилась")
+        page.screenshot(path=str(OUT / "00-title-picked.png"))
         page.click("#title-start")
         page.wait_for_timeout(200)
-        # утро первого дня: вступление главы листается клавишей E
+        # утро первого дня: вступление главы листается клавишей E, среди страниц реплика про бэкграунд
         st = page.evaluate("__game.state()")
         check(st["mode"] == "dialogue" and st["day"] == 1, f"нет вступления первого дня: {st['mode']}")
-        for _ in range(8):
+        pages = []
+        for _ in range(12):
             if page.evaluate("__game.state().mode") != "dialogue":
                 break
+            d = page.evaluate("__game.state().dialogue")
+            if d and d["text"] not in pages:
+                pages.append(d["text"])
             page.keyboard.press("e")
             page.wait_for_timeout(60)
         st = page.evaluate("__game.state()")
         check(st["mode"] == "play" and st["hero"] == "Тест" and st["room"] == "dorm", f"старт: {st}")
+        hero = page.evaluate("[G.state.hero.bg, G.state.hero.look, G.state.stats.HT, G.world.player.sprite, G.portraits.hero === G.portraits['hero-c']]")
+        check(hero == ["hist", "c", 11, "hero-c", True], f"выбор героя не применился: {hero}")
+        check(any("исторический" in t for t in pages), f"нет реплики про бэкграунд во вступлении: {pages}")
         page.evaluate("__game.fast(true)")
 
         # пройти пару шагов клавишами: герой должен сдвинуться
@@ -137,7 +149,10 @@ def main():
         # панели J, K, Esc
         for key, kind in (("j", "journal"), ("k", "kb"), ("Escape", "menu")):
             page.keyboard.press(key)
-            page.wait_for_timeout(80)
+            try:
+                page.wait_for_function(f"__game.state().panel === '{kind}'", timeout=2000)
+            except Exception:
+                pass
             check(page.evaluate("__game.state().panel") == kind, f"клавиша {key} не открыла {kind}")
             page.keyboard.press("Escape")
             page.wait_for_timeout(80)
@@ -165,6 +180,10 @@ def main():
                 check(page.evaluate(inside, "[data-act=html]"), "кнопка «Скачать HTML» вне экрана")
             page.screenshot(path=str(OUT / f"13-full-{kind}.png"))
             page.evaluate("__game.closeAll()")
+        # шпаргалка знает бэкграунд: раздел «Твой маршрут в DH» в Markdown
+        md = page.evaluate("G.finale.markdown()")
+        check("Твой маршрут в DH" in md and "Историк" in md, "в шпаргалке нет маршрута по бэкграунду")
+
         # выбор карточки при полной базе: портрет и вопрос на экране, выделение видно
         page.evaluate("G.dialogue.open({ speaker: 'cat', nodes: { a: { text: 'Проверка слота', card: { prompt: 'Предъявить карточку', accept: () => null }, choices: [{ text: 'Назад', end: true }] } } }, { npc: G.data.npcs.cat })")
         page.evaluate("__game.advance()")
@@ -176,6 +195,12 @@ def main():
         check(page.evaluate("""() => { const s = document.querySelector('.choice.sel').getBoundingClientRect(), b = document.getElementById('dlg-choices').getBoundingClientRect(); return s.top >= b.top - 1 && s.bottom <= b.bottom + 1; }"""), "выделенная карточка не видна")
         page.screenshot(path=str(OUT / "14-full-picker.png"))
         page.evaluate("__game.closeAll()")
+
+        # «Сразу к месяцу» сохраняет героя: бэкграунд, внешность и бонус
+        page.evaluate("__game.closeAll(); G.day.jump(3)")
+        page.wait_for_timeout(200)
+        hero = page.evaluate("[G.state.day, G.state.hero.name, G.state.hero.bg, G.world.player.sprite]")
+        check(hero == [3, "Тест", "hist", "hero-c"], f"переход к месяцу потерял героя: {hero}")
 
         game_errors = page.evaluate("__game.errors()")
         errors.extend(f"G.errors: {e}" for e in game_errors)

@@ -19,6 +19,9 @@
 
   /* ---------- Спрайты людей (кот и робот в sprites.js) ---------- */
   G.defineCharacter('hero', { hair: '#3b2a20', shirt: '#2f5bd3', pants: '#4a4560' });
+  G.defineCharacter('hero-b', { hair: '#6b3b2a', shirt: '#e8604c', skin: '#e0a27a', pants: '#4a4560', style: ['long'] });
+  G.defineCharacter('hero-c', { hair: '#2a2233', shirt: '#2a9d8f', pants: '#4a4560', style: ['bun', 'glasses'] });
+  G.defineCharacter('hero-d', { hair: '#1f1a33', shirt: '#8b6fd6', skin: '#b07a50', pants: '#4a4560', style: ['spiky'] });
   G.defineCharacter('manager', { hair: '#7a5230', shirt: '#3fb68b', pants: '#4a4560', style: ['glasses'] });
   G.defineCharacter('keeper', { hair: '#a0522d', shirt: '#8b6fd6', pants: '#4a4560', style: ['long', 'bun'] });
   G.defineCharacter('canon', { hair: '#a7a7b3', shirt: '#4a4560', shirt2: '#322d45', pants: '#252036', skin: '#e9b48c', style: ['beard'] });

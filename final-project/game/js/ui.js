@@ -199,10 +199,43 @@
         return;
       }
       U.hideTitle();
-      G.startNewGame(U.el.name.value);
+      G.startNewGame(U.el.name.value, { bg: U.pick.bg || 'other', look: U.pick.look });
     });
+    buildPicks();
     U.el.cont.addEventListener('click', () => { U.hideTitle(); if (G.save && G.save.load) G.save.load(); });
     U.renderHUD();
   });
+  /* ---------- Выбор героя на титульном экране: внешность и бэкграунд (js/data/heroes.js) ---------- */
+  U.pick = { bg: null, look: 'a' };
+  function buildPicks() {
+    const H = G.HERO, bgBox = $('pick-bg'), lookBox = $('pick-look'), note = $('pick-note');
+    if (!H || !bgBox) return;
+    bgBox.innerHTML = H.backgrounds.map(b => '<button type="button" class="pick-bg" role="radio" data-bg="' + b.id + '"><b>' + G.escape(b.title) +
+      '</b><small>' + G.escape(b.sub) + '</small></button>').join('');
+    lookBox.innerHTML = H.looks.map(l => '<button type="button" class="pick-look" role="radio" data-look="' + l.id + '" title="' + G.escape(l.name) +
+      '" aria-label="' + G.escape(l.name) + '"></button>').join('');
+    const render = () => {
+      bgBox.querySelectorAll('[data-bg]').forEach(b => { const on = b.dataset.bg === U.pick.bg; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      lookBox.querySelectorAll('[data-look]').forEach(b => { const on = b.dataset.look === U.pick.look; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      const b = H.backgrounds.find(x => x.id === U.pick.bg);
+      note.innerHTML = b
+        ? '<b>' + G.escape(H.bonus(b)) + '.</b> <b>Сильная сторона.</b> ' + G.escape(b.strong) + ' <b>Что добрать.</b> ' + G.escape(H.cap(b.gap))
+        : 'В DH приходят с разных факультетов. Бэкграунд дает +1 к одной характеристике и свои советы в шпаргалке.';
+    };
+    bgBox.addEventListener('click', e => { const b = e.target.closest('[data-bg]'); if (b) { U.pick.bg = b.dataset.bg; render(); } });
+    lookBox.addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (b) { U.pick.look = b.dataset.look; render(); } });
+    // портреты строятся на boot: рисуем их в кнопки, когда игра готова
+    G.on('ready', () => {
+      lookBox.querySelectorAll('[data-look]').forEach(btn => {
+        const l = H.looks.find(x => x.id === btn.dataset.look), src = G.portraits && G.portraits[l.portrait];
+        if (!src || btn.firstChild) return;
+        const c = document.createElement('canvas'); c.width = 24; c.height = 24;
+        c.getContext('2d').drawImage(src, 0, 0);
+        btn.appendChild(c);
+      });
+    });
+    render();
+  }
+
   G.on('ready', () => U.showTitle());
 })();

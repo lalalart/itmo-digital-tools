@@ -96,8 +96,9 @@
      Новая игра с утра дня n: карточки прошлых глав уже в базе, их основные
      поручения закрыты, жители заселены. Для проверяющего, у которого десять минут. */
   Dy.jump = function (n) {
-    const name = G.state.hero.name;
-    G.state = G.newState(name);
+    const hero = Object.assign({}, G.state.hero);
+    G.state = G.newState(hero.name);
+    G.state.hero = hero;               // бэкграунд и внешность переходят в новую игру
     G.emit('game:new', G.state);
     const s = G.state;
     G.loading = true;

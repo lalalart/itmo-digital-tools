@@ -171,7 +171,8 @@
         '<div class="fin-foot"><button type="button" class="btn primary" data-act="next">' + (f.i + 1 >= f.order.length ? 'К зачетке' : 'Следующий вопрос') + '</button></div>';
     } else if (F.view === 'grade') {
       const qs = F.questions(), g = G.grade(f.score);
-      h = '<div class="record"><div class="record-head"><span>Зачетная книжка</span><b>' + G.escape(G.state.hero.name) + '</b><span>ИСУ ' + G.isuNumber() + '</span></div>' +
+      h = '<div class="record"><div class="record-head"><span>Зачетная книжка</span><b>' + G.escape(G.state.hero.name) + '</b><span>ИСУ ' + G.isuNumber() + '</span>' +
+        (G.HERO && G.HERO.bg() ? '<span>' + G.escape(G.HERO.bg().title.toLowerCase()) + '</span>' : '') + '</div>' +
         '<table><thead><tr><th>Вопрос</th><th>Ответ</th><th>Балл</th></tr></thead><tbody>' +
         qs.map(q => {
           const a = f.answers[q.id] || { pts: 0, verdict: 'skip' };
@@ -222,10 +223,19 @@
   // группы адресов; если групп нет, один общий список
   const addrGroups = cs => cs.groups && cs.groups.length ? cs.groups : [{ title: '', items: cs.services || [] }];
 
+  // «Твой маршрут в DH»: сильная сторона, что добрать и совет по бэкграунду (js/data/heroes.js)
+  function route() {
+    const H = G.HERO, b = H && H.bg();
+    if (!b) return null;
+    return { head: b.title + ' (' + b.sub + ')', rows: [['Сильная сторона', b.strong], ['Что добрать', H.cap(b.gap)], ['Совет', b.tip]], mixed: H.MIXED };
+  }
+
   F.markdown = function () {
     const cs = CS(), by = groups(), s = G.state;
     let md = '# ' + cs.title + '\n\n' + (cs.intro ? G.text(cs.intro) + '\n\n' : '');
     if (s.finale && s.finale.grade) md += 'Сессия: ' + s.finale.score + ' из 100, ' + s.finale.grade + '.\n\n';
+    const r = route();
+    if (r) md += '## Твой маршрут в DH\n\n**Бэкграунд:** ' + r.head + '.\n\n' + r.rows.map(x => '- **' + x[0] + '.** ' + x[1]).join('\n') + '\n\n' + r.mixed + '\n\n';
     Object.keys(by).forEach(sh => {
       md += '## ' + sh + '\n\n';
       by[sh].forEach(c => { md += '- **' + c.title + '.** ' + G.text(c.sheet || c.text) + (c.url ? ' ' + c.url : '') + ' _(источник: ' + (c.source || 'не указан') + ')_\n'; });
@@ -252,6 +262,8 @@
       '<h1>' + esc(cs.title) + ': ' + esc(s.hero.name) + '</h1><div class="sub">первый семестр DH</div>' +
       (s.finale && s.finale.grade ? '<div class="grade">Сессия: ' + s.finale.score + ' из 100, ' + esc(s.finale.grade) + '</div>' : '') +
       (cs.intro ? '<p>' + esc(G.text(cs.intro)) + '</p>' : '') +
+      (route() ? (r => '<h2>Твой маршрут в DH</h2><div class="c"><b>Бэкграунд: ' + esc(r.head) + '</b>' +
+        r.rows.map(x => '<div><b style="display:inline">' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</div>').join('') + '<div class="src">' + esc(r.mixed) + '</div></div>')(route()) : '') +
       Object.keys(by).map(sh => '<h2>' + esc(sh) + '</h2>' + by[sh].map(c => '<div class="c"><b>' + esc(c.title) + '</b>' + esc(G.text(c.sheet || c.text)) +
         (c.url ? ' ' + link(c.url) : '') + '<div class="src">Источник: ' + esc(c.source || 'не указан') + '</div></div>').join('')).join('') +
       '<h2>Адреса</h2>' + addrGroups(cs).map(g => (g.title ? '<h3>' + esc(g.title) + '</h3>' : '') + '<ul>' +
@@ -279,6 +291,8 @@
     wrap.className = 'sheet-final';
     wrap.innerHTML =
       '<p class="muted">' + G.escape(G.text(cs.intro || '')) + '</p>' +
+      (route() ? (r => '<h3>Твой маршрут в DH</h3><article class="kcard route"><h4>Бэкграунд: ' + G.escape(r.head) + '</h4>' +
+        r.rows.map(x => '<p><b>' + G.escape(x[0]) + '.</b> ' + G.escape(x[1]) + '</p>').join('') + '<div class="kcard-src">' + G.escape(r.mixed) + '</div></article>')(route()) : '') +
       (Object.keys(by).length ? Object.keys(by).map(sh => '<h3>' + G.escape(sh) + '</h3><div class="kgrid">' + by[sh].map(c =>
         '<article class="kcard"><h4>' + G.escape(c.title) + '</h4><p>' + G.escape(G.text(c.sheet || c.text)) + '</p>' +
         (c.url ? '<div class="kcard-url">' + G.escape(c.url) + '</div>' : '') + '<div class="kcard-src">Источник: ' + G.escape(c.source || '') + '</div></article>').join('') + '</div>').join('')

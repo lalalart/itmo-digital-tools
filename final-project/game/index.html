@@ -56,9 +56,20 @@
       <p class="title-sub">Ходи по кампусу, проверяй слухи, собирай базу знаний. Сессию сдают карточками.</p>
       <form id="title-form" class="title-form" autocomplete="off">
         <button id="title-continue" type="button" class="hidden">Продолжить семестр</button>
-        <label for="hero-name">Как зовут героя?</label>
-        <div class="title-row">
-          <input id="hero-name" type="text" maxlength="16" placeholder="Первокурсник" spellcheck="false">
+        <div class="title-grid">
+          <div class="title-col">
+            <label for="hero-name">Как зовут героя?</label>
+            <input id="hero-name" type="text" maxlength="16" placeholder="Первокурсник" spellcheck="false">
+            <span class="pick-label">Как выглядит</span>
+            <div id="pick-look" class="pick-looks" role="radiogroup" aria-label="Внешность"></div>
+          </div>
+          <div class="title-col">
+            <span class="pick-label">Откуда ты в DH?</span>
+            <div id="pick-bg" class="pick-bgs" role="radiogroup" aria-label="Бэкграунд"></div>
+            <p id="pick-note" class="pick-note"></p>
+          </div>
+        </div>
+        <div class="title-row title-go">
           <button id="title-start" type="submit">Начать семестр</button>
         </div>
       </form>
@@ -86,6 +97,7 @@
 <script src="js/ui.js"></script>
 <script src="js/data/rooms.js"></script>
 <script src="js/data/npcs.js"></script>
+<script src="js/data/heroes.js"></script>
 <!-- Системы этапа 2: подключаются после данных мира, чтобы заменить заглушки действий -->
 <script src="js/stats.js"></script>
 <script src="js/time.js"></script>

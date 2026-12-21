@@ -186,6 +186,11 @@
   // Портреты по id NPC (и 'hero'). Цвета из диздока.
   const DEF = {
     hero: { map: () => person([]), pal: { h: '#3b2a20', c: '#2f5bd3', C: '#2348a8' }, bg: '#cfe0ff' },
+    // внешности героя на выбор (js/data/heroes.js)
+    'hero-a': { map: () => person([]), pal: { h: '#3b2a20', c: '#2f5bd3', C: '#2348a8' }, bg: '#cfe0ff' },
+    'hero-b': { map: () => person(['long', 'earrings']), pal: { h: '#6b3b2a', c: '#e8604c', C: '#b8402f', s: '#e0a27a', S: '#c98760' }, bg: '#ffd3cb' },
+    'hero-c': { map: () => person(['long', 'bun', 'glasses']), pal: { h: '#2a2233', c: '#2a9d8f', C: '#1f7a6f' }, bg: '#c9f0de' },
+    'hero-d': { map: () => person(['spiky', 'headphones']), pal: { h: '#1f1a33', c: '#8b6fd6', C: '#6a50b5', s: '#b07a50', S: '#966540' }, bg: '#e3d9ff' },
     cat: { map: () => CAT, pal: {}, bg: '#ffe2a8' },
     manager: { map: () => person(['glasses', 'lanyard', 'tired']), pal: { h: '#7a5230', c: '#3fb68b', C: '#2a8a68' }, bg: '#c9f0de' },
     keeper: { map: () => person(['long', 'bun', 'collarWhite']), pal: { h: '#a0522d', c: '#8b6fd6', C: '#6a50b5' }, bg: '#e3d9ff' },

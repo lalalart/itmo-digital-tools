@@ -216,7 +216,29 @@ button.ghost { background: var(--card); }
   box-shadow: calc(var(--u) * .75) calc(var(--u) * .75) 0 var(--ink); }
 .title-faces img:nth-child(odd) { transform: translateY(calc(var(--u) * 2)); }
 .title-form.has-save #title-start { background: var(--card); }
-.title-keys { margin-top: calc(var(--u) * 5); }
+.title-keys { margin-top: calc(var(--u) * 4); }
+/* выбор героя: имя и внешность слева, бэкграунд справа */
+.title-grid { display: grid; grid-template-columns: calc(var(--u) * 64) 1fr; gap: calc(var(--u) * 6); }
+.title-col { min-width: 0; }
+.title-col input {
+  width: 100%; font: inherit; font-size: calc(var(--u) * 4); font-weight: 600;
+  padding: calc(var(--u) * 1.75) calc(var(--u) * 3); border: calc(var(--u) * .75) solid var(--ink); background: var(--paper); color: var(--ink); outline: none;
+}
+.title-col input:focus { background: #fff; box-shadow: inset 0 calc(var(--u) * -1) 0 var(--mustard); }
+.pick-label { display: block; font-weight: 700; font-size: calc(var(--u) * 3.25); margin: calc(var(--u) * 3.5) 0 calc(var(--u) * 1.5); }
+.title-col:last-child .pick-label { margin-top: 0; }
+.pick-looks { display: flex; gap: calc(var(--u) * 2); }
+.title-form .pick-look { padding: 0; width: calc(var(--u) * 13); height: calc(var(--u) * 13); background: var(--paper); box-shadow: none; display: grid; place-items: center; }
+.pick-look canvas { width: calc(var(--u) * 12); height: calc(var(--u) * 12); image-rendering: pixelated; display: block; }
+.title-form .pick-look.on { outline: calc(var(--u) * 1) solid var(--mustard); outline-offset: calc(var(--u) * .5); box-shadow: calc(var(--u) * 1) calc(var(--u) * 1) 0 var(--ink); }
+.pick-bgs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(var(--u) * 1.5); }
+.title-form .pick-bg { text-align: left; padding: calc(var(--u) * 1.5) calc(var(--u) * 2); background: var(--paper); box-shadow: calc(var(--u) * .75) calc(var(--u) * .75) 0 var(--ink); }
+.pick-bg b { display: block; font-size: calc(var(--u) * 3.25); }
+.pick-bg small { display: block; font-weight: 400; font-size: calc(var(--u) * 2.5); color: var(--ink-soft); line-height: 1.3; margin-top: calc(var(--u) * .5); }
+.title-form .pick-bg.on { background: var(--mustard); }
+.pick-note { margin: calc(var(--u) * 2.5) 0 0; font-size: calc(var(--u) * 2.9); line-height: 1.4; color: var(--ink-soft); min-height: calc(var(--u) * 12); }
+.pick-note b { color: var(--ink); }
+.title-go { justify-content: flex-end; margin-top: calc(var(--u) * 4); }
 /* подсказки управления: клавиша плашкой, подпись обычным текстом, группы разделены отступом */
 .key-list {
   display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 2) calc(var(--u) * 6);
@@ -558,6 +580,7 @@ button.ghost { background: var(--card); }
 .retro-item b { display: block; font-size: calc(var(--u) * 3.25); margin-bottom: calc(var(--u) * 1); }
 .retro-item p { margin: 0; font-size: calc(var(--u) * 3); line-height: 1.4; }
 .retro-item small { display: block; margin-top: calc(var(--u) * 1.25); font-family: "JetBrains Mono", monospace; font-size: calc(var(--u) * 2.4); color: var(--ink-soft); }
+.kcard.route p { margin: calc(var(--u) * 1) 0 0; }
 .sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 5); }
 .sum-list { list-style: none; margin: 0 0 calc(var(--u) * 2); padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 1); }
 .sum-list li { padding-left: calc(var(--u) * 4.5); position: relative; font-size: calc(var(--u) * 3.1); }

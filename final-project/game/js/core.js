@@ -297,8 +297,9 @@
   };
 
   // Начать новую игру с заданным именем героя
-  G.startNewGame = function (name) {
+  G.startNewGame = function (name, hero) {
     G.state = G.newState((name || '').trim() || 'Первокурсник');
+    Object.assign(G.state.hero, hero || {});   // { bg, look } с титульного экрана
     G.emit('game:new', G.state);
     const start = G.data.rooms[G.START_ROOM || 'dorm'];
     G.world.enter(start.id, start.spawn[0], start.spawn[1], 'down', { silent: true });
