@@ -186,14 +186,49 @@
     list.sort((a, b) => a.y - b.y);
     list.forEach(d => d.draw());
 
-    // значок «E» над тем, с чем можно взаимодействовать
+    // маячки: что в комнате можно потрогать. Ромбик, пока сегодня не подходил; потом тусклая точка
     const tgt = w.target;
+    if (G.mode === 'play' || G.mode === 'transition') {
+      const bob = Math.round(Math.sin(G.t * 3));
+      const minY = cy + 22; // верхняя панель закрывает 13 px холста: маячок не уходит под нее
+      rt.objects.forEach(o => {
+        if (!o.interact || o.hidden || (tgt && tgt.obj === o)) return;
+        const b = w.objBox(o), top = o.promptAt || [b.x + b.w / 2, b.y];
+        R.marker(ctx, top[0], Math.max(top[1] - 2, minY), !w.touched('obj', o.id), bob);
+      });
+      w.npcs.forEach(n => {
+        if (!n.present || (tgt && tgt.npc === n)) return;
+        R.marker(ctx, n.x, Math.max(n.y - 18, minY), !w.touched('npc', n.id), bob);
+      });
+    }
+
+    // значок «E» над тем, с чем можно взаимодействовать
     if (tgt && G.mode === 'play' && tgt.type !== 'door') {
       const bob = Math.round(Math.sin(G.t * 5) * 1);
       R.blit(ctx, 'key-e', Math.round(tgt.px - 4), Math.round(tgt.py - 11 + bob));
     }
     ctx.restore();
     G.emit('draw:overlay', ctx);
+  };
+
+  // Маячок над объектом: (x, y) это центр нижнего края. fresh: ромбик горчицей, иначе тусклая точка
+  const DIAMOND = ['...k...', '..kyk..', '.kyyyk.', 'kyyPyyk', '.kyyyk.', '..kyk..', '...k...'];
+  R.marker = function (ctx, x, y, fresh, bob) {
+    if (fresh) {
+      const x0 = Math.round(x - 3), y0 = Math.round(y - 7 + bob);
+      DIAMOND.forEach((row, j) => {
+        for (let i = 0; i < row.length; i++) {
+          const c = row[i];
+          if (c !== '.') { ctx.fillStyle = PAL[c]; ctx.fillRect(x0 + i, y0 + j, 1, 1); }
+        }
+      });
+    } else {
+      const x0 = Math.round(x - 1), y0 = Math.round(y - 3);
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = PAL.k; ctx.fillRect(x0 - 1, y0 - 1, 4, 4);
+      ctx.fillStyle = PAL.P; ctx.fillRect(x0, y0, 2, 2);
+      ctx.globalAlpha = 1;
+    }
   };
 
   // Актер: герой или NPC. Точка (x, y) у ног, спрайт 16×16 над ней.

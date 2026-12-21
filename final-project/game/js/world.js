@@ -199,9 +199,15 @@
   };
 
   /* ---------- Взаимодействие ---------- */
+  // «Трогал сегодня»: маячок над объектом или жителем гаснет до следующего дня
+  function touchKey(kind, id) { return 'touch:' + G.state.day + ':' + (kind === 'npc' ? 'npc' : W.rt.id) + ':' + id; }
+  W.touched = (kind, id) => !!G.state.seen[touchKey(kind, id)];
+
   W.interact = function () {
     const t = W.target;
     if (!t) return false;
+    if (t.type === 'npc') G.state.seen[touchKey('npc', t.npc.id)] = true;
+    else if (t.type === 'object') G.state.seen[touchKey('obj', t.obj.id)] = true;
     if (t.type === 'npc') {
       const n = t.npc, p = W.player;
       const dx = p.x - n.x, dy = p.y - n.y;
