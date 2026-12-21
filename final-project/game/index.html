@@ -25,7 +25,7 @@
   <!-- Подсказки внизу экрана -->
   <div id="hint" class="hint hidden"></div>
   <div id="keys" class="keys hidden">
-    <span><b>WASD</b> ходить</span><span><b>E</b> действие</span><span><b>J</b> журнал</span><span><b>K</b> база</span><span><b>Esc</b> меню</span>
+    <span><b class="cap">WASD</b> ходить</span><span><b class="cap">E</b> действие</span><span><b class="cap">J</b> журнал</span><span><b class="cap">K</b> база</span><span><b class="cap">Esc</b> меню</span>
   </div>
 
   <!-- Диалог визуальной новеллы -->
@@ -35,7 +35,7 @@
       <div id="dlg-name" class="dlg-name"></div>
       <div id="dlg-text" class="dlg-text"></div>
       <div id="dlg-choices" class="dlg-choices"></div>
-      <div id="dlg-more" class="dlg-more">E <i class="tri"></i></div>
+      <div id="dlg-more" class="dlg-more"><b class="cap">E</b> дальше <i class="tri"></i></div>
     </div>
   </div>
 
@@ -62,7 +62,11 @@
           <button id="title-start" type="submit">Начать семестр</button>
         </div>
       </form>
-      <div class="title-keys">WASD или стрелки: ходить · E или пробел: действие · Esc: меню</div>
+      <div class="title-keys key-list">
+        <span><b class="cap">WASD</b> или <b class="cap">стрелки</b> ходить</span>
+        <span><b class="cap">E</b> или <b class="cap">пробел</b> действие</span>
+        <span><b class="cap">Esc</b> меню</span>
+      </div>
     </div>
     <div class="title-foot">учебный проект · все персонажи вымышлены · графика и шрифты: assets/LICENSES.md</div>
   </div>

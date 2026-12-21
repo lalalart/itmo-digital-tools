@@ -175,9 +175,9 @@
   R.isu = function (d) {
     if (d.login && !G.cond(d.login.need)) {
       return '<div class="login"><div class="login-card"><div class="login-logo">ITMO ID</div>' +
-        '<div class="login-field"><span>Логин</span><i></i></div><div class="login-field"><span>Пароль</span><i></i></div>' +
-        '<button type="button" class="itm-btn" data-act="isu-login">Войти</button>' + noteHtml() +
-        '<p class="muted small">' + G.escape(G.text(d.login.hint || 'Данные для входа приходят письмом.')) + '</p></div></div>';
+        '<div class="login-field"><span>Логин</span><i>из письма</i></div><div class="login-field"><span>Пароль</span><i>из письма</i></div>' +
+        '<p class="login-tip">' + G.escape(G.text(d.login.hint || 'Логин и пароль приходят письмом.')) + '</p>' +
+        '<button type="button" class="itm-btn primary" data-act="open-app" data-app="mail">Открыть почту</button></div></div>';
     }
     return paneApp('isu', d);
   };

@@ -82,10 +82,11 @@ body { display: grid; place-items: center; font-family: "Golos Text", system-ui,
   font-family: "Press Start 2P", monospace; font-size: calc(var(--u) * 2); font-weight: 400;
 }
 .keys {
-  position: absolute; right: calc(var(--u) * 2); bottom: calc(var(--u) * 1); display: flex; gap: calc(var(--u) * 2.5);
-  font-family: "JetBrains Mono", monospace; font-size: max(calc(var(--u) * 2.5), 11px); color: rgba(246, 240, 225, .85); pointer-events: none;
+  position: absolute; right: calc(var(--u) * 3); bottom: calc(var(--u) * 2); display: flex; align-items: center; gap: calc(var(--u) * 4);
+  font-size: calc(var(--u) * 3.5); font-weight: 600; color: var(--paper); pointer-events: none;
 }
-.keys b { color: var(--mustard); font-weight: 600; }
+.keys > span { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.5); }
+.keys .cap { color: var(--ink); padding: 0 calc(var(--u) * 1); height: calc(var(--u) * 5.5); font-size: calc(var(--u) * 2.25); }
 
 /* ---------- Диалог ---------- */
 .dialogue {
@@ -147,9 +148,10 @@ body { display: grid; place-items: center; font-family: "Golos Text", system-ui,
 }
 .dlg-more {
   position: absolute; right: 0; bottom: 0;
-  font-family: "Press Start 2P", monospace; font-size: calc(var(--u) * 2); color: var(--ink-soft); display: flex; align-items: center; gap: calc(var(--u) * 1);
-  animation: blink 1s steps(2) infinite;
+  font-size: calc(var(--u) * 3.5); font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: calc(var(--u) * 1.5);
 }
+.dlg-more .cap { height: calc(var(--u) * 6); min-width: calc(var(--u) * 6); font-size: calc(var(--u) * 2.5); }
+.dlg-more .tri { animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* ---------- Панель ---------- */
@@ -214,7 +216,15 @@ button.ghost { background: var(--card); }
   box-shadow: calc(var(--u) * .75) calc(var(--u) * .75) 0 var(--ink); }
 .title-faces img:nth-child(odd) { transform: translateY(calc(var(--u) * 2)); }
 .title-form.has-save #title-start { background: var(--card); }
-.title-keys { margin-top: calc(var(--u) * 5); font-family: "JetBrains Mono", monospace; font-size: calc(var(--u) * 2.5); color: var(--ink-soft); }
+.title-keys { margin-top: calc(var(--u) * 5); }
+/* подсказки управления: клавиша плашкой, подпись обычным текстом, группы разделены отступом */
+.key-list {
+  display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 2) calc(var(--u) * 6);
+  font-size: calc(var(--u) * 3.25); color: var(--ink);
+}
+.key-list .cap { height: calc(var(--u) * 6); font-size: calc(var(--u) * 2.5); }
+.key-list > span { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.25); white-space: nowrap; }
+.key-list .cap, .dlg-more .cap { padding: 0 calc(var(--u) * 1); box-shadow: calc(var(--u) * .5) calc(var(--u) * .5) 0 var(--ink); }
 .title-foot { margin-top: calc(var(--u) * 4); font-family: "JetBrains Mono", monospace; font-size: calc(var(--u) * 2.25); color: rgba(246, 240, 225, .7); }
 
 .fade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
@@ -389,7 +399,10 @@ button.ghost { background: var(--card); }
 .login-logo { font-family: "Press Start 2P", monospace; font-size: calc(var(--u) * 4); color: var(--blue); }
 .login-field { display: flex; align-items: center; gap: calc(var(--u) * 2); font-weight: 600; }
 .login-field span { width: calc(var(--u) * 18); }
-.login-field i { flex: 1; height: calc(var(--u) * 5); border: calc(var(--u) * .5) solid var(--ink); background: var(--paper); }
+.login-field i { flex: 1; height: calc(var(--u) * 5); border: calc(var(--u) * .5) solid var(--ink); background: var(--paper);
+  display: flex; align-items: center; padding: 0 calc(var(--u) * 2); font-weight: 400; color: var(--ink-soft); font-size: calc(var(--u) * 2.9); }
+.login-tip { margin: calc(var(--u) * 1) 0 0; padding: calc(var(--u) * 2) calc(var(--u) * 3); background: #fde7b0; border: calc(var(--u) * .5) solid var(--ink);
+  font-weight: 600; line-height: 1.4; }
 
 /* LMS упала */
 .lms-down { padding: calc(var(--u) * 4) calc(var(--u) * 6); }

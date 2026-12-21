@@ -114,7 +114,14 @@
       '<button type="button" data-a="resume">Продолжить</button>' +
       '<button type="button" data-a="sound" class="ghost">' + (sound ? 'Звук: включен' : 'Звук: выключен') + '</button>' +
       '<button type="button" data-a="restart" class="ghost">Начать заново</button>' +
-      '<p class="muted small">Управление: WASD или стрелки, E или пробел: действие, J: журнал, K: база знаний, Esc: меню. В диалоге цифры выбирают ответ, K предъявляет карточку.</p>' +
+      '<h3>Управление</h3><div class="key-list">' +
+        '<span><b class="cap">WASD</b> или <b class="cap">стрелки</b> ходить</span>' +
+        '<span><b class="cap">E</b> или <b class="cap">пробел</b> действие</span>' +
+        '<span><b class="cap">J</b> журнал</span>' +
+        '<span><b class="cap">K</b> база знаний</span>' +
+        '<span><b class="cap">Esc</b> меню</span>' +
+        '<span>в диалоге: <b class="cap">1</b><b class="cap">2</b><b class="cap">3</b> ответ, <b class="cap">K</b> показать карточку</span>' +
+      '</div>' +
       '<h3>Сразу к месяцу</h3><p class="muted small">Для тех, у кого мало времени: игра начнется с выбранного месяца, карточки прошлых месяцев сразу будут в базе знаний. Текущий прогресс пропадет.</p>' +
       '<div class="menu-months">' + months.map(m => '<button type="button" class="ghost" data-a="jump" data-day="' + m[0] + '">' + m[1] + '</button>').join('') + '</div>';
     wrap.addEventListener('click', e => {
