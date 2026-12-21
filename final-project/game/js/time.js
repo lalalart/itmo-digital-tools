@@ -148,6 +148,24 @@
     }).join('');
   }
 
+  // Ретро дня: что узнали. Каждая новая карточка с самим фактом и источником, каждый проверенный слух с вердиктом
+  function retroHtml(cards, checked) {
+    const rumors = checked.map(id => G.data.rumors[id]).filter(Boolean);
+    const head = '<h3>Ретро: что узнали сегодня</h3>';
+    if (!cards.length && !rumors.length) {
+      return '<section class="retro">' + head + '<p class="muted">Новых фактов сегодня нет. Завтра начни с доски объявлений и чата: там появляется свежее.</p></section>';
+    }
+    const items = cards.map(c => '<article class="retro-item">' +
+        '<b>' + G.escape(c.title) + '</b><p>' + G.escape(G.text(c.text)) + '</p>' +
+        (c.source ? '<small>Источник: ' + G.escape(c.source) + '</small>' : '') + '</article>')
+      .concat(rumors.map(r => '<article class="retro-item rumor">' +
+        '<b>Слух «' + G.escape(r.title) + '»: ' + (r.truth ? 'подтвердился' : 'не подтвердился') + '</b>' +
+        '<p>' + G.escape(G.text(r.verdict || '')) + '</p></article>'));
+    const count = [cards.length ? 'карточек: ' + cards.length : '', rumors.length ? 'проверено слухов: ' + rumors.length : ''].filter(Boolean).join(', ');
+    return '<section class="retro">' + head + '<p class="muted small">Новых ' + count + '. Все это лежит в базе знаний (K) и попадет в шпаргалку.</p>' +
+      '<div class="retro-list">' + items.join('') + '</div></section>';
+  }
+
   function openSummary() {
     const s = G.state, day = s.day;
     const qs = G.quests ? G.quests.ofDay(day) : [];
@@ -161,13 +179,11 @@
     wrap.innerHTML =
       '<div class="sum-head"><span class="sum-day">День ' + day + '</span><span class="sum-ch">' + G.escape(G.CHAPTERS[day - 1] || '') + '</span>' +
       '<span class="sum-time">' + G.fmtTime(s.time) + ' МСК</span></div>' +
+      retroHtml(newCards, checked) +
       '<div class="sum-grid">' +
       '<section><h3>Поручения</h3>' +
       (qs.length ? '<ul class="sum-list">' + done.map(q => '<li class="ok">' + G.escape(q.def.title) + '</li>').join('') +
         failed.map(q => '<li class="bad">' + G.escape(q.def.title) + ' <span>' + (q.def.side ? 'не сделано, без штрафа' : 'просрочено') + '</span></li>').join('') + '</ul>' : '<p class="muted">Поручений сегодня не было.</p>') +
-      '<h3>База знаний</h3>' +
-      (newCards.length ? '<ul class="sum-list">' + newCards.map(c => '<li class="card">' + G.escape(c.title) + '</li>').join('') + '</ul>' : '<p class="muted">Новых карточек нет.</p>') +
-      (checked.length ? '<p class="small muted">Проверено слухов: ' + checked.length + '</p>' : '') +
       (log.length ? '<h3>Что еще было</h3><ul class="sum-list">' + log.map(l => '<li>' + G.escape(l.text) + '</li>').join('') + '</ul>' : '') +
       '</section>' +
       '<section><h3>Характеристики</h3><div class="sum-stats">' + deltaHtml() + '</div>' +

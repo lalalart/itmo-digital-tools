@@ -187,21 +187,14 @@
             },
             do: (s, G) => { G.setFlag('jan.cat'); if (Object.keys(s.shelved).length >= 5) G.addStat('HT', 1); },
             choices: [
-              { text: 'Хочу сдать факт в фонд', next: 'card' },
+              { text: s => G.kb.fundLabel(s), next: 'card' },
               { text: 'Погладить на удачу', next: 'pet' },
               { text: 'Пока, Корпус', end: true }
             ]
           },
           pet: { speaker: 'narrator', text: 'Корпус подставляет лоб. Удачи это не прибавляет, но и не убавляет.', next: 'a2' },
-          a2: { text: 'Фонд открыт до конца сессии.', choices: [{ text: 'Хочу сдать факт в фонд', next: 'card' }, { text: 'Пока, Корпус', end: true }] },
-          card: {
-            text: 'Предъявите карточку. Принимаю в фонд только с источником.',
-            card: { prompt: 'Предъявить карточку', accept: id => ({ ok: 'accepted', rumor: 'rumor', already: 'already', none: 'rumor' })[G.kb.shelve(id)] },
-            choices: [{ text: 'В другой раз', end: true }]
-          },
-          accepted: { text: s => 'Принято в фонд. В фонде карточек: ' + Object.keys(s.shelved).length + '.', next: 'card' },
-          already: { text: 'Эта единица уже на полке. Дубликаты фонд не принимает, даже на сессии.', next: 'card' },
-          rumor: { text: 'Слух в фонд не принимается. На сессии тоже.', next: 'card' }
+          a2: { text: 'Фонд открыт до конца сессии.', choices: [{ text: s => G.kb.fundLabel(s), next: 'card' }, { text: 'Пока, Корпус', end: true }] },
+          card: { do: () => G.kb.fundDo(), text: s => G.kb.fundText(s), next: 'a2' }
         }
       }
     },

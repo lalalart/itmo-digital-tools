@@ -471,7 +471,7 @@
             choices: [
               { text: 'Позвать на dh-хэллоуин', next: 'hw' },
               {
-                text: 'Хочу сдать факт в фонд',
+                text: s => G.kb.fundLabel(s),
                 do: () => { G.dialogue.open('cat.intro', { npc: G.data.npcs.cat }); G.dialogue.goto('card'); }
               },
               { text: 'Пока, Корпус', end: true }

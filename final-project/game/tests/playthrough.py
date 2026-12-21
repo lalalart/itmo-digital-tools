@@ -239,8 +239,7 @@ def full_run(p, out, errors):
     # лапки: холл → офис → библиотека → кот
     check(q("sep-paws").get("status") == "active", "лапки не выданы")
     d = talk("cat")
-    choose("сдать факт")
-    present("isu-number")
+    choose("в фонд")
     close()
     check(q("sep-paws").get("status") == "done", f"sep-paws: {q('sep-paws')}")
     doc("hall", 3, 2); card("deadline-msk"); ev("__game.closeAll()")
@@ -688,17 +687,22 @@ def main():
         check(s["time"] >= "15:30", f"пара не заняла время: {s['time']}")
         page.evaluate("__game.fast(true)")
 
-        # ---------- кот: фонд принимает карточку, слух не принимает ----------
+        # ---------- кот: фонд принимает все новое разом и называет карточки, слух не принимает ----------
+        page.evaluate("__game.hear('rumor-no-exam')")
         page.evaluate("__game.teleportTo('cat')")
         page.evaluate("__game.interact()")
         page.evaluate("__game.choose(2)")
-        page.evaluate("__game.advance()")
-        page.evaluate("__game.presentCard('isu-number')")
-        check(st()["dialogue"]["node"] == "accepted" and "isu-number" in st()["shelved"], "кот не принял карточку")
-        page.evaluate("__game.advance()")
-        page.evaluate("__game.advance()")
-        page.evaluate("__game.presentCard('rumor-ics')")
-        check(st()["dialogue"]["node"] == "rumor", "кот должен отказать слуху")
+        d = st()["dialogue"]
+        check(d["node"] == "card" and "isu-number" in st()["shelved"], f"кот не принял карточки: {d}")
+        check("Номер ИСУ" in d["text"], f"кот должен назвать принятые карточки: {d['text']}")
+        check("rumor-ics" not in st()["shelved"], "слух не должен попасть в фонд")
+        texts = []
+        for _ in range(6):
+            texts.append(st()["dialogue"]["text"])
+            if "слух" in texts[-1].lower():
+                break
+            page.evaluate("__game.advance()")
+        check(any("слух" in t.lower() for t in texts), f"кот должен объяснить про слухи: {texts}")
         page.evaluate("__game.closeAll()")
 
         # доска объявлений: документ в мире дает четвертую карточку (лампа появилась на третьей)

@@ -43,8 +43,7 @@
         choices: [
           { text: 'Что ты тут охраняешь?', next: 'b' },
           { text: 'Погладить кота', next: 'pet' },
-          { text: 'Хочу сдать факт в фонд', next: 'card' },
-          { text: s => 'Сдать в фонд все проверенное (' + G.kb.unshelved().length + ')', if: s => G.kb.unshelved().length > 1, next: 'all' },
+          { text: s => G.kb.fundLabel(s), next: 'card' },
           { text: 'Пока, Корпус', end: true }
         ]
       },
@@ -59,23 +58,8 @@
         },
         next: 'a'
       },
-      card: {
-        text: 'Предъявите карточку. Принимаю в фонд только с источником.',
-        // kb.js: G.kb.shelve → 'ok' | 'rumor' | 'already' | 'none'
-        card: { prompt: 'Предъявить карточку', accept: id => ({ ok: 'accepted', rumor: 'rumor', already: 'already', none: 'rumor' })[G.kb.shelve(id)] },
-        choices: [{ text: 'В другой раз', next: 'a' }]
-      },
-      accepted: { text: s => 'Принято в фонд. Шифр присвоен, полка стала тяжелее. В фонде карточек: ' + Object.keys(s.shelved).length + '.', next: 'card' },
-      rumor: { text: ['Слух в фонд не принимается.', 'Источник где? Силлабус, объявление, ведомость, сервис. Сверите, тогда приходите. Шифр для слухов у меня один: «мимо».'], next: 'card' },
-      already: { text: 'Эта карточка уже в фонде. Дубликаты я не храню, я не облачный диск.', next: 'card' },
-      all: {
-        do: () => { G.kb.lastBatch = G.kb.shelveAll(); },
-        text: s => {
-          const n = G.kb.lastBatch || 0, total = Object.keys(s.shelved).length, next = G.kb.FUND.find(x => x > total);
-          return 'Принято в фонд: ' + n + '. Шифры присвоены пачкой, лапой. Всего в фонде: ' + total + '.' + (next ? ' До следующего порога ' + (next - total) + '.' : ' Все пороги взяты, фонд полон.');
-        },
-        next: 'a'
-      }
+      // фонд: кот принимает все новые проверенные карточки разом (kb.js: fundDo, fundText)
+      card: { do: () => G.kb.fundDo(), text: s => G.kb.fundText(s), next: 'a' }
     }
   });
 

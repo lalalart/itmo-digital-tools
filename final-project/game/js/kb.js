@@ -81,7 +81,35 @@
   K.shelveAll = function () {
     const list = K.unshelved();
     list.forEach(id => K.shelve(id));
-    return list.length;
+    return list;
+  };
+
+  // Разговор с котом о фонде: одна кнопка сдает все новое, кот называет, что принял,
+  // сколько до следующей награды и почему не берет слухи. Узел: { do: G.kb.fundDo, text: G.kb.fundText }
+  K.fundLabel = function () {
+    const n = K.unshelved().length;
+    return n ? 'Сдать новые карточки в фонд (' + n + ')' : 'Сдать карточки в фонд';
+  };
+  K.fundDo = function () { K.lastBatch = K.shelveAll(); };
+  K.fundText = function (s) {
+    const batch = K.lastBatch || [], total = Object.keys(s.shelved).length;
+    const next = K.FUND.find(x => x > total);
+    const reward = n => (n === 10 || n === 20) ? 'Знания +1 и Нервы +1' : 'Знания +1';
+    const goal = next ? 'До следующей награды еще ' + (next - total) + ': на ' + next + ' карточках ' + reward(next) + '.' : 'Все награды фонда взяты.';
+    const heard = Object.keys(s.rumors).filter(id => s.rumors[id] === 'heard').length;
+    const out = [];
+    if (batch.length) {
+      const titles = batch.map(id => { const t = (card(id) || {}).title || id; return t.indexOf('«') >= 0 ? t : '«' + t + '»'; });
+      const list = titles.length > 4 ? titles.slice(0, 4).join(', ') + ' и еще ' + (titles.length - 4) : titles.join(', ');
+      out.push('Принято в фонд: ' + batch.length + '. ' + list + '. Шифры ставлю сам, лапой.');
+      out.push('Всего в фонде: ' + total + '. ' + goal);
+    } else if (total) {
+      out.push('Новых проверенных карточек нет. Все собранное уже на полках: ' + total + '. ' + goal);
+    } else {
+      out.push('Принимать пока нечего. Карточка появляется, когда факт сверен с источником: силлабусом, объявлением, ведомостью или сервисом.');
+    }
+    if (heard) out.push('Непроверенных слухов: ' + heard + '. В фонд они не принимаются. Сначала источник, потом полка: подтвержденный слух сам станет карточкой.');
+    return out;
   };
 
   // Что можно предъявить в слоте диалога: карточки и непроверенные слухи

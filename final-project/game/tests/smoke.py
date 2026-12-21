@@ -96,13 +96,20 @@ def main():
                     page.evaluate("__game.advance()")
             check(page.evaluate("__game.state().mode") == "play", f"диалог с {nid} не закрылся")
 
-        # слот карточки у кота: пустая база, потом выбор карточки
+        # фонд у кота: при пустой базе кот объясняет, откуда берутся карточки
         page.evaluate("__game.teleportTo('cat')")
         page.evaluate("__game.interact()")
         page.evaluate("__game.choose(2)")
         page.evaluate("__game.advance()")
         d = page.evaluate("__game.state().dialogue")
-        check(d and d["cardSlot"], f"у кота нет слота карточки: {d}")
+        check(d and d["node"] == "card" and "нечего" in d["text"], f"кот должен сказать, что принимать нечего: {d}")
+        page.evaluate("__game.closeAll()")
+
+        # слот карточки в диалоге (так карточки предъявляют жителям): пустая база, потом выбор карточки
+        page.evaluate("G.dialogue.open({ speaker: 'cat', nodes: { a: { text: 'Проверка слота', card: { prompt: 'Предъявить карточку', accept: () => null }, choices: [{ text: 'Назад', end: true }] } } }, { npc: G.data.npcs.cat })")
+        page.evaluate("__game.advance()")
+        d = page.evaluate("__game.state().dialogue")
+        check(d and d["cardSlot"], f"нет слота карточки: {d}")
         page.click(".card-slot")
         check("пусто" in page.inner_text("#dlg-text"), "пустой слот должен сказать, что база пуста")
         page.evaluate("__game.addCard('deadline-msk')")
@@ -159,9 +166,7 @@ def main():
             page.screenshot(path=str(OUT / f"13-full-{kind}.png"))
             page.evaluate("__game.closeAll()")
         # выбор карточки при полной базе: портрет и вопрос на экране, выделение видно
-        page.evaluate("__game.teleportTo('cat')")
-        page.evaluate("__game.interact()")
-        page.evaluate("__game.choose(2)")
+        page.evaluate("G.dialogue.open({ speaker: 'cat', nodes: { a: { text: 'Проверка слота', card: { prompt: 'Предъявить карточку', accept: () => null }, choices: [{ text: 'Назад', end: true }] } } }, { npc: G.data.npcs.cat })")
         page.evaluate("__game.advance()")
         page.click(".card-slot")
         page.wait_for_timeout(80)

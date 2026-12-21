@@ -30,14 +30,7 @@
 
   // Сдать карточку коту в фонд: тот же слот, что в cat.intro (npcs.js)
   const shelveNodes = back => ({
-    card: {
-      text: 'Предъявите карточку. Принимаю в фонд только с источником.',
-      card: { prompt: 'Предъявить карточку', accept: id => ({ ok: 'accepted', rumor: 'rumor', already: 'already', none: 'rumor' })[G.kb.shelve(id)] },
-      choices: [{ text: 'В другой раз', next: back }]
-    },
-    accepted: { text: s => 'Принято в фонд. Шифр присвоен. В фонде карточек: ' + Object.keys(s.shelved).length + '.', next: 'card' },
-    rumor: { text: 'Слух в фонд не принимается. Сверьте с источником, тогда приходите.', next: 'card' },
-    already: { text: 'Эта карточка уже в фонде. Дубликаты не храню.', next: 'card' }
+    card: { do: () => G.kb.fundDo(), text: s => G.kb.fundText(s), next: back }
   });
 
   G.registerChapter({
@@ -476,7 +469,7 @@
           a: {
             text: ['Мрр. Депонент. Слышу это слово третий раз за день.', 'Словарь бухгалтерских терминов, шифр 657, полка справочников. Определение там. Слухи у меня не ночуют.'],
             give: { flag: 'nov.cat-hint' },
-            choices: [{ text: 'Хочу сдать факт в фонд', next: 'card' }, { text: 'Спасибо, Корпус', end: true }]
+            choices: [{ text: s => G.kb.fundLabel(s), next: 'card' }, { text: 'Спасибо, Корпус', end: true }]
           }
         }, shelveNodes('a'))
       },
