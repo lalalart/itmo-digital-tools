@@ -163,7 +163,8 @@
   .dice{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8mm; }
   .die{ display: flex; align-items: flex-start; gap: 1.8mm; border: 2px solid var(--ink); background: var(--card); padding: 1.2mm 1.6mm; font-size: 9.8px; line-height: 1.28; }
   .die .n{ flex: none; width: 6mm; height: 6mm; display: grid; place-items: center; font-family: "Press Start 2P", monospace; font-size: 8.5px; border: 2px solid var(--ink); background: var(--c); margin-top: 0.3mm; }
-  .die .m{ font-family: "JetBrains Mono", monospace; font-size: 8.5px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; margin-right: 0.6mm; }
+  .die .nm{ flex: none; display: flex; flex-direction: column; align-items: center; gap: 0.8mm; }
+  .die .m{ font-family: "JetBrains Mono", monospace; font-size: 8px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; line-height: 1; }
   .dice-note{ margin-top: 1.4mm; font-size: 9.5px; line-height: 1.35; color: var(--ink-soft); }
 
   /* жители и дом */
@@ -241,13 +242,13 @@
       <h2>Концепция</h2>
       <div class="panel">
         <p>Первый семестр магистратуры «Цифровые методы в гуманитарных исследованиях» в пяти днях, от сентября до январской сессии. Игрок ищет настоящее расписание, спорит с выборностью, пишет в хелпдеск и проверяет слухи. Проверенный факт становится <b>карточкой базы знаний</b>, карточками решают ситуации и сессию. В конце база уходит с игроком <b>шпаргалкой</b>.</p>
-        <p class="quote">Учеба уже похожа на игру: баллы, дедлайны, шкала оценок. Правда разбросана по таблицам, чатам и силлабусам, и первокурсник занимается источниковедением собственной учебы. Игра делает эти правила видимыми: немного критики, немного абсурда, немного праздников.</p>
+        <p class="quote">Учеба уже похожа на игру: баллы, дедлайны, шкала оценок. Первокурсник занимается источниковедением собственной учебы, а игра делает ее правила видимыми: немного критики, немного абсурда, немного праздников.</p>
       </div>
     </section>
 
     <section class="block map" style="--tag: var(--mint)">
       <h2>История и сеттинг</h2>
-      <p>Логин ИСУ, чат на триста человек и три расписания, которые не совпадают. Менеджер сменился, сайт об этом не знает. Аудитория 4208, голубые лапки до DH-центра, сроки в 23:59 МСК.</p>
+      <p>Первокурсник DH заселяется в общежитие с ноутбуком и чатом программы на триста человек. Правила учебы разбросаны по шести сервисам и спорят друг с другом: три расписания не совпадают, на сайте висит контакт прежнего менеджера. Герою предстоит выяснить, где правда.</p>
       <svg id="map" viewBox="0 0 400 176"></svg>
     </section>
 
@@ -294,14 +295,14 @@
     <section class="block" style="--tag: var(--coral)">
       <h2>Кубик d6 вечером: что принесет ночь</h2>
       <div class="dice">
-        <div class="die" style="--c: #ffd3cb"><span class="n">2</span><span><span class="m">окт</span>Таблица переехала, старая ссылка ведет на лист «Итог (старое)»</span></div>
-        <div class="die" style="--c: #ffd3cb"><span class="n">1</span><span><span class="m">ноя</span>Ночью письмо «Вы отчислены». Утром проверь «Объявления»</span></div>
-        <div class="die" style="--c: #ffd3cb"><span class="n">2</span><span><span class="m">ноя</span>Пара Шредингера: есть в ИСУ, нет в таблице, переехала в чате</span></div>
-        <div class="die" style="--c: #ffd3cb"><span class="n">2</span><span><span class="m">дек</span>Пока ждали расписание весны, подорожали билеты на каникулы</span></div>
-        <div class="die" style="--c: #c9f0de"><span class="n">4</span><span><span class="m">окт</span>Второй курс оставил у двери бумажную тыкву: Нервы +1</span></div>
-        <div class="die" style="--c: #c9f0de"><span class="n">6</span><span><span class="m">окт</span>Приснился Латур, посмотрел со значением: Знания +1</span></div>
-        <div class="die" style="--c: #c9f0de"><span class="n">6</span><span><span class="m">ноя</span>Первый снег. Красиво было минут сорок: Нервы +1</span></div>
-        <div class="die" style="--c: #c9f0de"><span class="n">6</span><span><span class="m">дек</span>В холле гирлянда, мигает через раз, как Wi-Fi: Нервы +1</span></div>
+        <div class="die" style="--c: #ffd3cb"><span class="nm"><span class="n">2</span><span class="m">окт</span></span><span>Таблица переехала, старая ссылка ведет на лист «Итог (старое)»</span></div>
+        <div class="die" style="--c: #ffd3cb"><span class="nm"><span class="n">1</span><span class="m">ноя</span></span><span>Ночью письмо «Вы отчислены». Утром проверь «Объявления»</span></div>
+        <div class="die" style="--c: #ffd3cb"><span class="nm"><span class="n">2</span><span class="m">ноя</span></span><span>Пара Шредингера: есть в ИСУ, нет в таблице, переехала в чате</span></div>
+        <div class="die" style="--c: #ffd3cb"><span class="nm"><span class="n">2</span><span class="m">дек</span></span><span>Пока ждали расписание весны, подорожали билеты на каникулы</span></div>
+        <div class="die" style="--c: #c9f0de"><span class="nm"><span class="n">4</span><span class="m">окт</span></span><span>Второй курс оставил у двери бумажную тыкву: Нервы +1</span></div>
+        <div class="die" style="--c: #c9f0de"><span class="nm"><span class="n">6</span><span class="m">окт</span></span><span>Приснился Латур, посмотрел со значением: Знания +1</span></div>
+        <div class="die" style="--c: #c9f0de"><span class="nm"><span class="n">6</span><span class="m">ноя</span></span><span>Первый снег. Красиво было минут сорок: Нервы +1</span></div>
+        <div class="die" style="--c: #c9f0de"><span class="nm"><span class="n">6</span><span class="m">дек</span></span><span>В холле гирлянда, мигает через раз, как Wi-Fi: Нервы +1</span></div>
       </div>
       <div class="dice-note">У каждого месяца своя таблица, остальные грани общие: будильник промолчал, за ночь в чате триста сообщений, выспался.</div>
     </section>
