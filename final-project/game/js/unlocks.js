@@ -58,8 +58,8 @@
     G.world.refreshPresence();
     const rule = U.rules[id] || {};
     const room = G.data.rooms[def.room];
-    G.log((rule.text ? G.text(rule.text) : def.name + ' теперь живет здесь: ' + (room ? room.name : '')), 'npc');
-    if (!silent && G.ui.toast) G.ui.toast('Новый житель: ' + def.name + (room ? ' · ' + room.name : ''), 'npc');
+    G.log((rule.text ? G.text(rule.text) : def.name + ' теперь живет здесь: ' + G.roomName(room)), 'npc');
+    if (!silent && G.ui.toast) G.ui.toast('Новый житель: ' + def.name + (room ? ' · ' + G.roomName(room) : ''), 'npc');
     G.emit('npc:unlock', { id });
     return true;
   };

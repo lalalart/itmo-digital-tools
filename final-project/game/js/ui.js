@@ -13,7 +13,7 @@
     el.day.innerHTML = 'День ' + s.day + ' <span>' + G.escape(G.CHAPTERS[s.day - 1] || '') + '</span>';
     el.time.textContent = G.fmtTime(s.time) + ' МСК';
     const room = G.world.rt && G.world.rt.def;
-    el.room.textContent = room ? room.name : '';
+    el.room.textContent = G.roomName(room);
     el.stats.innerHTML = G.STATS.map(st => {
       const v = s.stats[st.id];
       const pct = Math.round(100 * v / G.STAT_MAX);
@@ -52,7 +52,7 @@
   G.on('room:enter', e => {
     const def = G.data.rooms[e.to];
     const b = U.el.banner;
-    b.innerHTML = '<b>' + G.escape(def.name) + '</b>' + (def.subtitle ? '<span>' + G.escape(def.subtitle) + '</span>' : '');
+    b.innerHTML = '<b>' + G.escape(G.roomName(def)) + '</b>' + (def.subtitle ? '<span>' + G.escape(def.subtitle) + '</span>' : '');
     b.classList.add('show');
     clearTimeout(bannerTimer);
     bannerTimer = setTimeout(() => b.classList.remove('show'), 1800);

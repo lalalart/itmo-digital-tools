@@ -6,6 +6,7 @@
 
    Поля комнаты:
      id, name, subtitle         название в HUD и на плашке при входе
+     note, noteDays             приписка к названию только в эти дни (G.roomName)
      floor: wood|tile|carpet|parquet,  wall: plain|stripes|panel|brick
      palette: { f, F, f2 пол; a, A, A2 стена; t верх стены; base плинтус; mat коврик }
      spawn: [x, y]              где появляется герой в начале игры
@@ -26,6 +27,7 @@
   /* ---------------- Общежитие ---------------- */
   G.defineRoom({
     id: 'dorm', name: 'Общежитие', subtitle: 'комната героя',
+    note: '(хотя бы в игре!)', noteDays: [1],   // приписка только в сентябре
     floor: 'wood', wall: 'stripes',
     palette: { f: '#d8a878', F: '#b98a5c', a: '#f6f0e1', A: '#e3d6bd', t: '#4a4560', base: 'W', mat: '#8b6fd6' },
     spawn: [10, 4],

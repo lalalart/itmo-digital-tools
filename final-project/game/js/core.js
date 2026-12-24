@@ -24,6 +24,12 @@
 
   /* ---------- Регистрация данных ---------- */
   G.defineRoom = function (def) { G.data.rooms[def.id] = def; return def; };
+  // Название комнаты для HUD, плашки и тостов: name + note, если сегодня один из noteDays
+  G.roomName = function (def) {
+    if (!def) return '';
+    const day = G.state && G.state.day;
+    return def.note && (def.noteDays || []).indexOf(day) >= 0 ? def.name + ' ' + def.note : def.name;
+  };
   G.defineNPC = function (def) { G.data.npcs[def.id] = def; return def; };
   G.defineDialogue = function (id, def) { G.data.dialogues[id] = def; return def; };
   // Действие объекта: fn(obj, state). Позднее объявление заменяет раннее,
